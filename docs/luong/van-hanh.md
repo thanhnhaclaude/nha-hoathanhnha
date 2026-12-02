@@ -2,7 +2,7 @@
 
 ## Trạng thái hiện tại
 - Web chạy trên Hostinger Node.js (Node 20), tự deploy khi `main` có commit mới; CDN của Hostinger (hcdn) đứng trước.
-- `npm audit` 0 lỗ hổng (1/12/2026). `security-autofix.yml` chạy 08:00 mỗi ngày, Dependabot mỗi thứ Hai (3 PR đang mở, chưa gộp).
+- `npm audit` 0 lỗ hổng (2/12/2026). `security-autofix.yml` chạy 08:00 mỗi ngày, Dependabot mỗi thứ Hai (3 PR đang mở, chưa gộp).
 - Hostinger CHƯA có `SMTP_USER`, `SMTP_PASS`, `SHOP_EMAIL`, `SEPAY_API_KEY` (đọc từ `/api/health/` ngày 2/12/2026): web không gửi email báo đơn, chuyển khoản không tự xác nhận.
 - Tác vụ hẹn giờ "hoathanhnha-theo-doi-web" trong app Claude chạy `npm run seo:watch` mỗi ngày 09:10 tại `D:\claude-hoa\hoathanhnha` (hỏng 27/11 – 2/12/2026 vì mất file cấu hình, đã tạo lại; lần chạy 23:39 ngày 2/12 thành công).
 - Rà soát toàn dự án 2/12/2026: `reports/ra-soat-2026-12-02.md` (chỉ ở máy, `reports/` không lên GitHub).
@@ -12,7 +12,7 @@
 
 ## Việc cần làm tiếp
 - [Shop] Khai báo trên Hostinger: `SMTP_USER`, `SMTP_PASS`, `SHOP_EMAIL` (Bước 8 trong `HUONG-DAN-DEPLOY-HOSTINGER.md`) và `SEPAY_API_KEY` (Bước 7). Chưa có thì đơn mới chỉ thấy trong `/admin`, và trang đơn hàng vẫn hứa "tự cập nhật Đã thanh toán".
-- Sau khi bản vá chuyển hướng www lên web: xoá cache CDN trong hPanel, rồi thử `curl -sI -H "X-Forwarded-Host: www.example.com" https://hoathanhnha.com/thu-<số bất kỳ>/`, kết quả không được có `example.com`; và `curl -sI https://www.hoathanhnha.com/hoa-bo/` vẫn phải 301 về `https://hoathanhnha.com/hoa-bo/`.
+- [Shop] Xoá cache CDN trong hPanel. Bản vá chuyển hướng www đã lên web 2/12 và đã thử (host lạ không còn bị chuyển hướng, www vẫn 301 đúng), nhưng URL khác nếu từng bị đầu độc thì chỉ xoá cache mới chắc.
 - Giới hạn số lần thử: đăng nhập admin (hiện chỉ chậm 0,4 giây mỗi lần), tra cứu đơn (mã 6 chữ số + số điện thoại), đặt hàng (mỗi đơn gửi email tới địa chỉ khách tự nhập). Trước khi làm phải biết hcdn gửi IP khách ở header nào.
 - `/api/health/` công khai cho thấy biến môi trường nào thiếu, host CSDL, nhật ký bảo trì: phần công khai chỉ nên còn `database.status`.
 - CDN giữ trang chủ hơn 2 giờ (Age 7660 giây ngày 2/12) dù header ghi 5 phút: kiểm tra cấu hình cache hcdn, giá và bài mới có thể hiện chậm.
@@ -25,7 +25,8 @@
 - `npx tsc --noEmit` cần `.next/types`: chạy `npx next typegen` hoặc `npm run build` trước.
 
 ## Nhật ký
-- 2026-12-02 — Vá lỗ hổng chuyển hướng: lệnh 301 từ www lấy tên miền trong header `X-Forwarded-Host` và bị CDN lưu lại, nên một request là đủ làm cả trang chuyển sang tên miền lạ; nay chỉ nhận đúng `www.<tên miền shop>` (`src/proxy.ts`). Tạo luồng Vận hành, dời nhật ký bảo mật từ sổ Giao diện, tạo lại tác vụ theo dõi web — (commit này)
+- 2026-12-02 — Vá lỗ hổng Hostinger báo: minimatch 11.0.4 → 11.0.10 (CVE-2026-140006, 140007, 140008; qua `overrides`, chỉ đồ nghề dev), nodemailer 10.2.1 → 10.6.3 (GHSA-w5r8-mmxv-957g; web không dùng `attachDataUrls`); npm audit 0 lỗ hổng — (commit này)
+- 2026-12-02 — Vá lỗ hổng chuyển hướng: lệnh 301 từ www lấy tên miền trong header `X-Forwarded-Host` và bị CDN lưu lại, nên một request là đủ làm cả trang chuyển sang tên miền lạ; nay chỉ nhận đúng `www.<tên miền shop>` (`src/proxy.ts`). Tạo luồng Vận hành, dời nhật ký bảo mật từ sổ Giao diện, tạo lại tác vụ theo dõi web — (608ef9d)
 - 2026-12-01 — Vá lỗ hổng Hostinger báo: cross-spawn 7.0.6 → 7.1.2 (CVE-2026-137199), flatted 3.4.4 → 3.5.1 (qua `overrides`), mysql2 3.24.6 → 3.26.0; npm audit 0 lỗ hổng — (79cc02a)
 - 2026-11-17 — Vá CVE-2026-119790: next 16.4.2 → 16.4.6; `security-autofix.yml` tự cài bản vá cho gói ghim cứng cùng phiên bản lớn (npm audit fix bỏ qua gói ghim cứng) — (840f744)
 - 2026-11-04 — `security-autofix.yml` quét cả gói dev, thêm `.github/dependabot.yml` (hàng tuần, chờ 7 ngày, không tự gộp) — (557e7a7)
