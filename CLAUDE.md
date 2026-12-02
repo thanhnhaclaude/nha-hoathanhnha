@@ -15,7 +15,7 @@ Build: `npm run build` · Nhánh làm việc: `main` · Trả lời chủ shop b
 - Kế hoạch SEO 12 tuần: Claude Doc https://claude.ai/code/artifact/bdbf17b6-0981-470d-bc8f-31992afa4ddb
 
 ## Luồng làm việc
-Mỗi việc một session ngắn, mở bằng lệnh luồng: `/noi-dung`, `/giao-dien`, `/seo`. Bảng phạm vi: `docs/luong/README.md`.
+Mỗi việc một session ngắn, mở bằng lệnh luồng: `/noi-dung`, `/giao-dien`, `/seo`, `/van-hanh`. Bảng phạm vi: `docs/luong/README.md`.
 - Chỉ sửa file thuộc luồng mình. Việc của luồng khác: ghi sang sổ luồng đó với tiền tố `[từ <luồng>]`.
 - Quên mở bằng lệnh luồng: hỏi chủ shop việc này thuộc luồng nào. Việc vặt 1 dòng thì làm thẳng, không cần đọc sổ.
 - Sổ `docs/luong/<luồng>.md` có đúng 4 mục, giữ dưới 120 dòng. Quyết định đã chốt không được làm ngược khi chủ shop chưa đồng ý.

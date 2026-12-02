@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Breadcrumbs, Pagination, SortBar, parseListingParams } from "@/components/listing";
 import { ProductGrid } from "@/components/product-card";
 import { getAllProducts } from "@/lib/queries";
@@ -14,6 +15,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/cua-hang">)
 export default async function ShopPage({ searchParams }: PageProps<"/cua-hang">) {
   const { page, sort } = parseListingParams(await searchParams);
   const { items, total, pages } = await getAllProducts({ page, sort });
+  if (page > pages) notFound();
   return (
     <div className="container-x py-8">
       <Breadcrumbs items={[{ label: "Cửa hàng" }]} />

@@ -19,6 +19,7 @@ export function slugify(input: string) {
     .replace(/^-+|-+$/g, "");
 }
 
+// DATETIME lưu giờ Việt Nam, drizzle đọc ra như UTC: in theo UTC mới đúng giờ Việt Nam (đổi sang Asia/Ho_Chi_Minh sẽ lệch +7 giờ)
 export function formatDateTime(d: Date | string) {
-  return new Date(d).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
+  return new Date(d).toLocaleString("vi-VN", { timeZone: "UTC" });
 }

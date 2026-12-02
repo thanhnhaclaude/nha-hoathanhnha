@@ -17,7 +17,7 @@ function href(base: string, params: Record<string, string | number | undefined>)
 }
 
 export function parseListingParams(sp: Record<string, string | string[] | undefined>) {
-  const page = Math.max(1, Number(sp.page) || 1);
+  const page = Math.max(1, Math.floor(Number(sp.page)) || 1);
   const sort = (sorts.some((s) => s.key === sp.sort) ? sp.sort : "newest") as SortKey;
   return { page, sort };
 }

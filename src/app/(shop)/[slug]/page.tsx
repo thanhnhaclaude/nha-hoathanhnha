@@ -130,7 +130,9 @@ export default async function SlugPage({ params, searchParams }: Props) {
     getNearbyAreas(category.id, category.parentId, category.slug),
   ]);
   const { items, total, pages } = listing;
-  const group = mainMenu.find((g) => g.slug === slug || g.children.some((c) => c.slug === slug));
+  // SEO: ?page vượt số trang thật (vd. ?page=99999) là trang rỗng tự canonical, Google index được -> trả 404
+  if (page > pages) notFound();
+  const group =mainMenu.find((g) => g.slug === slug || g.children.some((c) => c.slug === slug));
   const base = `/${category.slug}/`;
 
   // Trang khu vực có cửa hàng thật: dữ liệu có cấu trúc Florist (địa chỉ, giờ mở cửa) cho tìm kiếm địa phương.
@@ -312,6 +314,7 @@ function productGridCols(count: number) {
 
 async function PostArchiveView({ category, page }: { category: PostCategory; page: number }) {
   const [{ items, pages, total }, allCats, areas] = await Promise.all([getPostsInCategory(category.id, { page }), getPostCategoriesWithCounts(), getAreaCategories()]);
+  if (page > pages) notFound();
   const showAreas = category.slug === "dia-diem" && page === 1;
   const base = canonicalPath(category.slug);
   const link = (n: number) => (n === 1 ? base : `${base}?page=${n}`);
