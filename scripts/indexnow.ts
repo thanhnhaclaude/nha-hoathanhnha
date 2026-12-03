@@ -28,6 +28,9 @@ async function sitemapUrls(since?: number) {
 async function main() {
   const args = process.argv.slice(2);
   const paths = args.filter((a) => a.startsWith("/"));
+  // Git Bash đổi "/slug/" thành "C:/Program Files/Git/slug/": không chặn thì script lặng lẽ gửi cả sitemap (đã xảy ra 3/12/2026)
+  const unknown = args.filter((a) => !a.startsWith("/") && a !== "--recent");
+  if (unknown.length) throw new Error(`Tham số lạ: ${unknown.join(" ")}. Đường dẫn phải bắt đầu bằng "/"; trong Git Bash hãy chạy bằng PowerShell.`);
   const since = args.includes("--recent") ? Date.now() - 26 * 3600_000 : undefined;
   const urls = paths.length ? paths.map((p) => ORIGIN + p) : await sitemapUrls(since);
   if (!urls.length) return console.log("Không có URL mới.");
@@ -50,6 +53,6 @@ async function main() {
 }
 
 main().catch((e) => {
-  console.error(e.message ?? e);
+  console.error(e.message ?? e, e.cause ?? ""); // "fetch failed" không nói máy chủ nào lỗi: in kèm nguyên nhân
   process.exit(1);
 });

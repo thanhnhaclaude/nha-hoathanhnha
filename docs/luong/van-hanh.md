@@ -21,10 +21,12 @@
 - `.env.example` và README còn `SHIPPING_FEE`, `FREE_SHIPPING_THRESHOLD` (thôi dùng từ 8/11) và phần chuyển từ WordPress đã xong.
 - Chờ chủ shop chốt: xoá file thừa (5 file svg mẫu của Next.js trong `public/`, `src/components/hero-slider.tsx`, `public/brand/giao-hoa-hoa-toc.webp`, `public/brand/icon-thanh-nha.png`) và `scripts/import-woo.ts` (web WordPress cũ không còn).
 - Chờ chủ shop chốt: lịch sử git. Đề nghị giữ: `.git` 353 MB nhưng 351 MB là ảnh đang dùng trong `public/uploads`, xoá lịch sử chỉ giảm khoảng 2 MB và phải force-push (CLAUDE.md cấm).
+- Hai workflow còn dùng `actions/checkout@v4`, `actions/setup-node@v4` (GitHub cảnh báo: chạy trên Node 20 đã hết hạn) và `node-version: 20`: nâng cùng lúc ở `indexnow.yml` và `security-autofix.yml`, giữ cùng bản Node với Hostinger.
 - (đề xuất 30/10, từ seo) Workflow `site-health.yml` kiểm tra web 2 giờ/lần.
 - `npx tsc --noEmit` cần `.next/types`: chạy `npx next typegen` hoặc `npm run build` trước.
 
 ## Nhật ký
+- 2026-12-03 — Workflow IndexNow lần #28 lỗi `fetch failed`: lỗi mạng một lần trên máy GitHub, không phải lỗi code (27 lần trước chạy được, web và file khoá đều ổn). Workflow nay tự thử lại sau 1 phút; `scripts/indexnow.ts` in kèm nguyên nhân lỗi và từ chối tham số lạ. Gửi bù bằng tay: Git Bash đổi `/slug/` thành đường dẫn Windows nên script gửi cả 1.260 URL trong sitemap thay vì 1 (IndexNow nhận, HTTP 200) — (commit này)
 - 2026-12-02 — Vá lỗ hổng Hostinger báo: minimatch 11.0.4 → 11.0.10 (CVE-2026-140006, 140007, 140008; qua `overrides`, chỉ đồ nghề dev), nodemailer 10.2.1 → 10.6.3 (GHSA-w5r8-mmxv-957g; web không dùng `attachDataUrls`); npm audit 0 lỗ hổng — (commit này)
 - 2026-12-02 — Vá lỗ hổng chuyển hướng: lệnh 301 từ www lấy tên miền trong header `X-Forwarded-Host` và bị CDN lưu lại, nên một request là đủ làm cả trang chuyển sang tên miền lạ; nay chỉ nhận đúng `www.<tên miền shop>` (`src/proxy.ts`). Tạo luồng Vận hành, dời nhật ký bảo mật từ sổ Giao diện, tạo lại tác vụ theo dõi web — (608ef9d)
 - 2026-12-01 — Vá lỗ hổng Hostinger báo: cross-spawn 7.0.6 → 7.1.2 (CVE-2026-137199), flatted 3.4.4 → 3.5.1 (qua `overrides`), mysql2 3.24.6 → 3.26.0; npm audit 0 lỗ hổng — (79cc02a)

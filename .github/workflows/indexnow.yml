@@ -21,4 +21,5 @@ jobs:
         with:
           node-version: 20
 
-      - run: npx --yes tsx scripts/indexnow.ts --recent
+      # Lỗi mạng thoáng qua ("fetch failed", lần chạy #28 ngày 3/12/2026): chờ 1 phút rồi thử lại một lần
+      - run: npx --yes tsx scripts/indexnow.ts --recent || (sleep 60 && npx --yes tsx scripts/indexnow.ts --recent)

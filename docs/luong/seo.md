@@ -11,6 +11,8 @@
 - [Shop] Yêu cầu lập chỉ mục 25 URL khu vực còn chờ (mục 8 tab kế hoạch).
 - Ngày 17/1/2027: đo lại GSC, so với `reports/gsc-tu-khoa-2026-10-23.csv`.
 - Đo lại GSC cho hai mốc 4/11 và 7/11 (đã đủ 3–4 tuần): Florist schema, CB018, "gần đây".
+- [từ van-hanh] Lịch IndexNow trên GitHub chạy trễ nhiều giờ (lần #27 lúc 17:37, #28 lúc 22:55 UTC, lịch hẹn 01:30). `--recent` chỉ lấy 26 giờ gần nhất: trễ quá 03:00 UTC hôm sau là sót bài. Cân nhắc nới lên 50 giờ, gửi trùng không sao.
+- [từ van-hanh] Chạy `npm run seo:indexnow -- /slug/` bằng PowerShell, không dùng Git Bash (đường dẫn bị đổi; script nay từ chối thay vì gửi cả sitemap).
 
 ## Nhật ký
 - 2026-12-02 — [từ van-hanh] `?page` vượt số trang thật (vd. /hoa-bo/?page=99999) nay trả 404; trước đó trả 200, tự canonical, Google index được. Đề xuất `site-health.yml` dời sang sổ Vận hành — (commit này)
