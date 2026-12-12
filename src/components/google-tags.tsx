@@ -11,7 +11,8 @@ import { DeferredTagLoader } from "./deferred-tag-loader";
 export function GoogleTags() {
   const { gaId, enabled } = googleConfig;
   if (!enabled || !gaId) return null;
-  const init = `window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${gaId}');`;
+  // Bảo mật: loại bỏ tham số ?t=<mã truy cập đơn hàng> trước khi gửi page_location về GA4
+  const init = `window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());(function(){var cfg={};try{var u=new URL(location.href);if(u.searchParams.has('t')){u.searchParams.delete('t');cfg.page_location=u.toString();}}catch(e){}gtag('config','${gaId}',cfg);})();`;
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: init }} />

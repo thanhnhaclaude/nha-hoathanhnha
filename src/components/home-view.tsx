@@ -8,7 +8,7 @@ import { homeSections } from "@/lib/menu";
 import { ReadMore } from "@/components/read-more";
 import { getCategoryBySlug, getHomeSeo, getProductsInCategory } from "@/lib/queries";
 import { cleanHtml } from "@/lib/sanitize";
-import { site } from "@/lib/site";
+import { site, storeAreas } from "@/lib/site";
 
 // Cam kết khách lo nhất khi đặt hoa online: có đúng mẫu không, có kịp giờ không, có tốn thêm phí không
 const promises = [
@@ -79,11 +79,12 @@ function homeJsonLd() {
       ...site.stores.flatMap((store) =>
         store.addresses.map((a) => {
           const [city, street] = a.includes(": ") ? a.split(": ") : [store.city, a];
+          const areaSlug = Object.entries(storeAreas).find(([, v]) => v.street === street)?.[0];
           return {
             "@type": "Florist",
             name: `${site.name} – ${street}`,
             parentOrganization: { "@id": org },
-            url: `${site.url}/`,
+            url: areaSlug ? `${site.url}/${areaSlug}/` : `${site.url}/dia-diem/`,
             image: `${site.url}/brand/banner2.webp`,
             ...contact,
             address: { "@type": "PostalAddress", streetAddress: street, addressLocality: city, addressCountry: "VN" },
@@ -223,7 +224,7 @@ export async function HomeView() {
                 href={o.href}
                 className="group flex h-full flex-col items-center rounded-2xl bg-surface p-4 text-center ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-brand sm:p-5"
               >
-                <Image src={o.icon} alt="" width={96} height={96} className="size-20 rounded-full object-cover sm:size-24" />
+                <Image src={o.icon} alt={`${o.title} – ${o.text}`} width={96} height={96} className="size-20 rounded-full object-cover sm:size-24" />
                 <span className="mt-3 font-display text-lg font-bold">{o.title}</span>
                 <span className="mt-1 text-xs leading-snug text-muted">{o.text}</span>
               </Link>

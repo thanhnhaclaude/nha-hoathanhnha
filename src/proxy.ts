@@ -7,12 +7,17 @@ const LOGIN_PATH = "/admin/login/";
 export function proxy(request: NextRequest) {
   const { pathname: rawPath } = request.nextUrl;
 
-  // SEO: www.hoathanhnha.com là bản trùng -> 301 về hoathanhnha.com (Hostinger không tự chuyển bản https://www)
-  // Bảo mật: chỉ nhận đúng tên miền của shop. CDN lưu lại lệnh 301 này cho mọi khách, nên host lạ
-  // (X-Forwarded-Host do người gửi tự đặt) không bao giờ được đi vào địa chỉ chuyển hướng.
-  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim().toLowerCase();
-  if (host === `www.${new URL(site.url).host}`) {
+  // SEO & Bảo mật:
+  // 1) www.hoathanhnha.com là bản trùng -> 301 về hoathanhnha.com (Hostinger không tự chuyển bản https://www).
+  // 2) Mọi tên miền tạm *.hostingersite.com (tránh lộ web ngoài Cloudflare / trùng index) -> 308 về tên miền chính.
+  // Chỉ dùng địa chỉ đích cố định từ site.url nên X-Forwarded-Host giả không thể gây Open Redirect / Cache Poisoning.
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
+  const siteHost = new URL(site.url).host.toLowerCase();
+  if (host === `www.${siteHost}`) {
     return NextResponse.redirect(`${site.url}${rawPath}${request.nextUrl.search}`, 301);
+  }
+  if (host.endsWith(".hostingersite.com")) {
+    return NextResponse.redirect(`${site.url}${rawPath}${request.nextUrl.search}`, 308);
   }
 
   // SEO: trang của website cũ không còn tồn tại -> 301 về trang gần nghĩa nhất (src/lib/legacy-redirects.ts)
@@ -31,11 +36,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  // Kiểm tra nhanh: chưa có cookie phiên thì chuyển tới trang đăng nhập.
-  // Việc xác thực thật sự nằm ở requireAdmin() trong từng trang/action.
+  // Kiểm tra nhanh: chưa có cookie phiên (và chưa có thẻ Cloudflare Access) thì chuyển tới trang đăng nhập.
+  // Việc xác thực thật sự (cookie JWT hoặc Cloudflare Access JWT) nằm ở requireAdmin() trong từng trang/action.
   // URL có dấu "/" cuối (trailingSlash) -> so sánh sau khi bỏ dấu "/" để không lặp chuyển hướng
   const pathname = rawPath.replace(/\/+$/, "");
-  if (pathname.startsWith("/admin") && pathname !== "/admin/login" && !request.cookies.has("htn_admin")) {
+  const hasCfAccess = Boolean(request.headers.get("cf-access-jwt-assertion") || request.cookies.has("CF_Authorization"));
+  if (pathname.startsWith("/admin") && pathname !== "/admin/login" && !request.cookies.has("htn_admin") && !hasCfAccess) {
     return NextResponse.redirect(new URL(LOGIN_PATH, request.url));
   }
   // Tốc độ: trang danh mục/sản phẩm/bài viết ([slug]) phải dựng mới mỗi lượt (đọc ?page, ?sort) và Next trả no-store,

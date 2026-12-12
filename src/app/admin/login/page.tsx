@@ -2,17 +2,23 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { createSession, getSession, verifyCredentials } from "@/lib/auth";
+import { checkRateLimit, resetRateLimit } from "@/lib/rate-limit";
 
 export const metadata: Metadata = { title: "Đăng nhập quản trị", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 async function login(formData: FormData) {
   "use server";
-  const username = String(formData.get("username") ?? "");
+  // Giới hạn tối đa 5 lần thử sai / 15 phút theo IP hash (chống dò mật khẩu)
+  const rl = await checkRateLimit("admin-login", 5, 15 * 60 * 1000);
+  if (!rl.allowed) redirect("/admin/login/?err=limit");
+
+  const username = String(formData.get("username") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   // Chậm lại một chút để hạn chế dò mật khẩu
   await new Promise((r) => setTimeout(r, 400));
   if (!(await verifyCredentials(username, password))) redirect("/admin/login/?err=1");
+  resetRateLimit(rl.key);
   await createSession(username);
   redirect("/admin/");
 }
@@ -39,7 +45,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
         </div>
         {err && (
           <p role="alert" className="text-sm text-danger">
-            Sai tên đăng nhập hoặc mật khẩu.
+            {err === "limit" ? "Bạn thử đăng nhập quá nhiều lần. Vui lòng đợi 15 phút rồi thử lại." : "Sai tên đăng nhập hoặc mật khẩu."}
           </p>
         )}
         <button className="btn-primary h-12 w-full">Đăng nhập</button>

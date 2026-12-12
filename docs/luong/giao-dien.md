@@ -15,10 +15,10 @@
 - Khi shop gửi số nhà Cần Giờ: thêm vào `site.stores`, `storeAreas` và đổi "20 cửa hàng" trong `home-view.tsx` thành 21.
 - [từ van-hanh, rà soát 2/12] Bài và mô tả quản lý bằng file (`content/bai-viet/`, `src/lib/maintenance/`) bị ghi lại mỗi lần máy chủ khởi động: sửa hoặc tắt xuất bản trong `/admin` sẽ mất sau lần deploy kế. Thêm dòng cảnh báo trong form admin cho các bài này.
 - [từ van-hanh, rà soát 2/12] `datePublished` và thẻ `<time>` in giờ Việt Nam kèm đuôi "Z" nên lệch +7 giờ (`[slug]/page.tsx`, `post-card.tsx`, `the/[tag]/page.tsx`): đổi "Z" thành "+07:00". `updated_at` đang lẫn hai kiểu giờ (drizzle ghi UTC, SQL thô ghi giờ Việt Nam).
-- [từ van-hanh, rà soát 2/12] Trang đơn hàng gửi URL có `?t=<mã truy cập đơn>` về GA4: bỏ tham số `t` khỏi `page_location` trong `google-tags.tsx`.
 - [từ van-hanh, rà soát 2/12] `[slug]/page.tsx` truy vấn trang, sản phẩm, danh mục 2 lần mỗi lượt xem (metadata và trang): bọc `getPageBySlug`, `getProductBySlug`, `getCategoryBySlug` bằng `cache()` của React.
 
 ## Nhật ký
+- 2026-12-12 — [từ van-hanh] Chặn rò `?t=<token>` đơn hàng vào GA4 (`google-tags.tsx`); bổ sung `alt` cho 6 ảnh tròn danh mục và gán đúng URL chi nhánh cho 20 node `Florist` trang chủ (`home-view.tsx`); thêm ô bẫy bot (honeypot) vào form đặt hoa (`checkout-form.tsx`) — (commit này)
 - 2026-12-02 — Giờ đặt đơn trong admin hết lệch +7 giờ (`formatDateTime` in theo UTC, cùng quy ước với ngày đăng bài); `?page` vượt số trang thật trả 404 ở danh mục, danh mục bài viết, /cua-hang/ (trước đó là trang rỗng index được); nhật ký bảo mật dời sang sổ Vận hành — (commit này)
 - 2026-11-08 — Phí giao về "nội thành miễn phí" ở thanh toán, giỏ hàng, đơn hàng, email, dữ liệu Google, trang chủ; `SHIPPING_FEE`, `FREE_SHIPPING_THRESHOLD` thôi dùng — (commit này)
 - 2026-11-07 — [từ seo] Mô tả tìm kiếm trang sản phẩm: bỏ đoạn khuyến mãi chung của web cũ và mô tả chép y tiêu đề (`generateMetadata`, `seoMetadata`) — (commit này)

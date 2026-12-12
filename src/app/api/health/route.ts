@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { count } from "drizzle-orm";
+import { getSession } from "@/lib/auth";
 import { db, pages, products, seoMeta } from "@/lib/db";
 import { dbConnection } from "@/lib/db/config";
 import { lastMaintenance } from "@/lib/maintenance/run";
@@ -7,10 +8,32 @@ import { lastMaintenance } from "@/lib/maintenance/run";
 export const dynamic = "force-dynamic";
 
 /**
- * Kiểm tra nhanh tình trạng website trên máy chủ: kết nối CSDL, số dữ liệu, biến môi trường.
- * Chỉ trả về mã lỗi và đúng/sai — KHÔNG trả về mật khẩu, khóa hay giá trị biến môi trường.
+ * Kiểm tra tình trạng website trên máy chủ:
+ * - Bản công khai: chỉ trả về trạng thái kết nối CSDL (ok/error), KHÔNG lộ phiên bản Node, biến môi trường hay host CSDL.
+ * - Khi đã đăng nhập quản trị (/admin): trả đủ thông số chẩn đoán (vẫn không bao giờ trả mật khẩu/khóa).
  */
 export async function GET() {
+  let database: Record<string, unknown>;
+  let dbOk = false;
+  try {
+    const [[p], [g], [s]] = await Promise.all([
+      db.select({ n: count() }).from(products),
+      db.select({ n: count() }).from(pages),
+      db.select({ n: count() }).from(seoMeta),
+    ]);
+    dbOk = true;
+    database = { status: "ok", products: p.n, pagesAndPosts: g.n, seoRows: s.n };
+  } catch (e) {
+    const err = e as { code?: string; errno?: number; cause?: { code?: string; errno?: number } };
+    database = { status: "error", code: err.cause?.code ?? err.code ?? "UNKNOWN", errno: err.cause?.errno ?? err.errno ?? null };
+  }
+
+  const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+  const session = await getSession();
+  if (!session) {
+    return NextResponse.json({ status: dbOk ? "ok" : "error" }, { status: dbOk ? 200 : 503, headers });
+  }
+
   const env = Object.fromEntries(
     [
       "DATABASE_URL",
@@ -23,6 +46,10 @@ export async function GET() {
       "ADMIN_USERNAME",
       "ADMIN_PASSWORD_HASH",
       "AUTH_SECRET",
+      "CF_ACCESS_TEAM_DOMAIN",
+      "CF_ACCESS_AUD",
+      "ADMIN_EMAILS",
+      "TURNSTILE_SECRET_KEY",
       "VIETQR_BANK_ID",
       "VIETQR_ACCOUNT_NO",
       "VIETQR_ACCOUNT_NAME",
@@ -35,7 +62,7 @@ export async function GET() {
     ].map((k) => [k, Boolean(process.env[k]?.trim())]),
   );
 
-  // Cách khai báo CSDL đang dùng + host (không trả về user/mật khẩu)
+  // Cách khai báo CSDL đang dùng + host (chỉ hiện cho admin đã đăng nhập)
   let dbConfig: Record<string, unknown>;
   try {
     const c = dbConnection();
@@ -54,21 +81,8 @@ export async function GET() {
     dbConfig = { mode: null, valid: false, error: (e as Error).message };
   }
 
-  let database: Record<string, unknown>;
-  try {
-    const [[p], [g], [s]] = await Promise.all([
-      db.select({ n: count() }).from(products),
-      db.select({ n: count() }).from(pages),
-      db.select({ n: count() }).from(seoMeta),
-    ]);
-    database = { status: "ok", products: p.n, pagesAndPosts: g.n, seoRows: s.n };
-  } catch (e) {
-    const err = e as { code?: string; errno?: number; cause?: { code?: string; errno?: number } };
-    database = { status: "error", code: err.cause?.code ?? err.code ?? "UNKNOWN", errno: err.cause?.errno ?? err.errno ?? null };
-  }
-
   return NextResponse.json(
-    { node: process.version, env, dbConfig, database, maintenance: lastMaintenance() },
-    { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
+    { status: dbOk ? "ok" : "error", node: process.version, env, dbConfig, database, maintenance: lastMaintenance() },
+    { status: dbOk ? 200 : 503, headers },
   );
 }

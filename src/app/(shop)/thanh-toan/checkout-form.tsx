@@ -92,6 +92,10 @@ export function CheckoutForm({ shipping, today }: { shipping: { fee: number; fre
 
   return (
     <form onSubmit={onSubmit} noValidate className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="space-y-8">
         <fieldset className="rounded-3xl border border-border bg-surface p-6">
           <legend className="px-2 font-display text-2xl font-bold">Người đặt hoa</legend>
