@@ -77,6 +77,7 @@ export const storeAreas: Record<string, { street: string; city: string }> = {
   "shop-hoa-tuoi-thong-nhat": { street: "3559+V9X, Gia Tân 1", city: "Thống Nhất" },
   "shop-hoa-tuoi-xuan-loc": { street: "3745 QL1A, Bảo Hoà", city: "Xuân Lộc" },
   "shop-hoa-tuoi-dinh-quan": { street: "6957+34Q", city: "Định Quán" },
+  "shop-hoa-tuoi-long-khanh": { street: "251 Hồ Thị Hương, Xuân Thanh, Long Khánh", city: "Đồng Nai" },
 };
 
 /**
