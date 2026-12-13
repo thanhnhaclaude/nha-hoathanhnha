@@ -12,6 +12,8 @@ type PricePage = {
   /** Lấy sản phẩm từ các danh mục này (gồm danh mục con) */
   from: string[];
   maxPrice: number;
+  /** Chỉ lấy mẫu giá lớn hơn mức này: tách hẳn khỏi trang giá thấp hơn, tránh hai trang cùng danh sách tranh một từ khóa (1.13) */
+  abovePrice?: number;
   title: (min: string) => string;
   description: (min: string) => string;
   html: (min: string) => string;
@@ -43,6 +45,7 @@ const PAGES: PricePage[] = [
     name: "Giỏ Hoa Khai Trương Dưới 1 Triệu",
     from: ["gio-hoa-khai-truong"],
     maxPrice: 1_000_000,
+    abovePrice: 850_000,
     title: (min) => `Giỏ Hoa Khai Trương Dưới 1 Triệu, Từ ${min} | Hoa Thanh Nhã`,
     description: (min) => `Mẫu giỏ hoa khai trương dưới 1 triệu, từ ${min}: hoa tươi, thiệp và băng rôn miễn phí, gửi ảnh trước khi giao, giao nhanh tận nơi.`,
     html: (min) => `<h2>Giỏ hoa khai trương dưới 1 triệu</h2>
@@ -81,8 +84,8 @@ export async function syncPricePages(db: Connection): Promise<string[]> {
     const price = "CASE WHEN p.sale_price > 0 AND p.sale_price < p.price THEN p.sale_price ELSE p.price END";
     const [rows] = (await db.query(
       `select distinct p.id, ${price} as price from products p join product_categories pc on pc.product_id = p.id
-       where p.is_active = 1 and pc.category_id in (?) and ${price} > 0 and ${price} <= ? order by price`,
-      [ids.length ? ids.map((r) => r.id) : [0], p.maxPrice],
+       where p.is_active = 1 and pc.category_id in (?) and ${price} > ? and ${price} <= ? order by price`,
+      [ids.length ? ids.map((r) => r.id) : [0], p.abovePrice ?? 0, p.maxPrice],
     )) as [{ id: number; price: number }[], unknown];
     if (!rows.length) {
       log.push(`! /${p.slug}/: không có sản phẩm phù hợp, giữ nguyên`);
