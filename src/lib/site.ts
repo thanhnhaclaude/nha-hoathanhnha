@@ -3,7 +3,7 @@ export const site = {
   tagline: "Thay lời yêu thương",
   title: "Shop hoa tươi Thanh Nhã: Đặt hoa online, giao hoa miễn phí",
   description:
-    "Shop hoa tươi Thanh Nhã – đặt hoa online, giao hoa hỏa tốc 60–90 phút, miễn phí thiệp & băng rôn. Hoa khai trương, hoa sinh nhật, hoa chia buồn, lan hồ điệp trên 63 tỉnh thành.",
+    "Shop hoa tươi Thanh Nhã – đặt hoa online, giao hoa hỏa tốc 60–90 phút, miễn phí thiệp & băng rôn. Hoa khai trương, hoa sinh nhật, hoa chia buồn, lan hồ điệp trên 34 tỉnh thành (63 tỉnh cũ).",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://hoathanhnha.com",
   phone: "0396727374",
   phoneDisplay: "0396.72.73.74",

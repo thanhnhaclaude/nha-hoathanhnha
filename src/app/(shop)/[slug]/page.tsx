@@ -74,8 +74,13 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     // ~500 sản phẩm nhập từ web cũ mở đầu bằng cùng đoạn "ƯU ĐÃI ĐẶC BIỆT…": mô tả trùng nhau trên Google, nên tự viết mô tả riêng
     const generic = !text || /^ưu đãi đặc biệt/i.test(text);
     const kind = categories.find((c) => !c.slug.startsWith("shop-hoa-tuoi-"))?.name;
+    // Chuẩn /seo-chuan-google (Title 45–60 ký tự): sản phẩm tên ngắn (vd. "Hoa Giỏ – HG001") tự bổ sung loại/dịp
+    const enrichedTitle =
+      product.name.length < 30 && kind && !product.name.toLocaleLowerCase("vi").includes(kind.toLocaleLowerCase("vi"))
+        ? `${product.name} – ${kind}`
+        : product.name;
     return seoMetadata(path, {
-      title: product.name,
+      title: enrichedTitle,
       description: generic
         ? `${product.name}${kind ? ` (${kind.toLocaleLowerCase("vi")})` : ""} giá ${formatVND(effectivePrice(product))}. Gửi ảnh thật trước khi giao, ghi thiệp hoặc băng rôn theo yêu cầu. Gọi ${site.phoneDisplay}.`
         : text,
@@ -155,8 +160,32 @@ export default async function SlugPage({ params, searchParams }: Props) {
     parentOrganization: { "@id": `${site.url}/#organization` },
   }));
 
+  // Schema CollectionPage + ItemList cho danh mục có sản phẩm (chỉ khai báo đúng các mẫu đang hiển thị trên trang)
+  const collectionLd =
+    items.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "@id": `${site.url}${base}#collection`,
+          name: category.name,
+          url: `${site.url}${base}`,
+          isPartOf: { "@id": `${site.url}/#website` },
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: total,
+            itemListElement: items.slice(0, 12).map((p, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              url: `${site.url}/${p.slug}/`,
+              name: p.name,
+            })),
+          },
+        }
+      : null;
+
   return (
     <div className="container-x py-8">
+      {collectionLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd).replace(/</g, "\\u003c") }} />}
       {storeLds.map((ld) => (
         <script key={ld["@id"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       ))}
@@ -428,6 +457,34 @@ async function CmsView({ page }: { page: Page }) {
         parentOrganization: { "@id": `${site.url}/#organization` },
       },
     }));
+  // Bài viết riêng của chi nhánh thật (vd. /cua-hang-hoa-thanh-nha-thu-duc/, /giao-hoa-phu-nhuan/):
+  // tự khớp với storeAreas / SHOP_ADDRESSES để xuất Schema Florist của đúng chi nhánh đó.
+  const branchTail = !hub
+    ? page.slug.replace(/^(?:cua-hang-hoa-thanh-nha-|shop-hoa-thanh-nha-chi-nhanh-|giao-hoa-)/, "")
+    : "";
+  const branchCandidates =
+    branchTail && branchTail !== page.slug
+      ? [`shop-hoa-tuoi-${branchTail}`, `shop-hoa-tuoi-quan-${branchTail}`, `shop-hoa-tuoi-huyen-${branchTail}`]
+      : [];
+  const matchedAreaKey = branchCandidates.find((k) => Boolean(SHOP_ADDRESSES[k] || storeAreas[k]));
+  const branchShop = matchedAreaKey ? SHOP_ADDRESSES[matchedAreaKey] : undefined;
+  const branchArea = matchedAreaKey ? storeAreas[matchedAreaKey] : undefined;
+  const branchAddrs = branchShop ? branchShop.addrs : branchArea ? [`${branchArea.street}, ${branchArea.city}`] : [];
+  const branchLds = branchAddrs.map((addr, i) => ({
+    "@context": "https://schema.org",
+    "@type": "Florist",
+    "@id": `${site.url}${canonicalPath(page.slug)}#shop-${i + 1}`,
+    name: branchShop?.name ?? `${site.name} – ${branchArea?.street}`,
+    url: `${site.url}${canonicalPath(page.slug)}`,
+    image: absUrl(page.image || "/brand/banner2.webp"),
+    telephone: "+84" + site.phone.replace(/^0/, ""),
+    openingHours: "Mo-Su 06:00-21:00",
+    priceRange: "300.000₫ - 5.000.000₫",
+    address: { "@type": "PostalAddress", streetAddress: addr, addressCountry: "VN" },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${branchShop?.name ?? site.name} ${addr}`)}`,
+    parentOrganization: { "@id": `${site.url}/#organization` },
+  }));
+
   const suggested = suggestCategory ? (await getProductsInCategory(suggestCategory, { perPage: 4 })).items : [];
   const jsonLd = isPost
     ? {
@@ -444,6 +501,9 @@ async function CmsView({ page }: { page: Page }) {
   return (
     <div className="container-x max-w-3xl py-10">
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
+      {branchLds.map((ld) => (
+        <script key={ld["@id"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      ))}
       <Breadcrumbs items={[...(postCategory ? [{ label: postCategory.name, href: canonicalPath(postCategory.slug) }] : []), { label: page.title }]} />
       <h1 className="heading-display mt-6 text-[1.875rem] leading-tight sm:text-4xl lg:text-5xl">{page.title}</h1>
       {isPost && (

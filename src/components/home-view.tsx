@@ -48,7 +48,7 @@ const reasons = [
   { icon: Users, title: "Thợ cắm hoa tay nghề cao", text: "Đội ngũ florist giàu kinh nghiệm, tư vấn tận tâm và sáng tạo." },
   { icon: Wallet, title: "Thanh toán linh hoạt", text: "Chuyển khoản VietQR, tiền mặt hoặc thanh toán khi nhận hoa." },
   { icon: HandCoins, title: "Giá hợp lý quanh năm", text: "Nguồn hoa ổn định giúp giữ mức giá tốt kể cả dịp lễ, Tết." },
-  { icon: Truck, title: "Giao hoa toàn quốc", text: "Mạng lưới cửa hàng và đối tác trên khắp 63 tỉnh thành." },
+  { icon: Truck, title: "Giao hoa toàn quốc", text: "Mạng lưới cửa hàng và đối tác trên khắp 34 tỉnh thành (63 tỉnh cũ)." },
 ];
 
 /**

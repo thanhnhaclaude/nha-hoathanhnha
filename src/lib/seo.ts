@@ -24,11 +24,30 @@ export async function seoMetadata(path: string, fallback: { title: string; descr
       ? row.description
       : null;
   const desc = shortDescription(oldDesc || description);
-  // Tiêu đề cũ đã gồm " | Hoa Thanh Nhã" nên dùng nguyên văn
-  const fullTitle = row?.title || `${title} | ${site.name}`;
+  // Chuẩn hóa Title 45–60 ký tự theo Google SEO Starter Guide:
+  // 1) Bỏ đuôi " | Hoa Thanh Nhã" bị lặp khi tiêu đề đã chứa tên thương hiệu "Thanh Nhã" và vượt 60 ký tự.
+  // 2) Nếu fallback title đã dài (> 44 ký tự) và đã có "Thanh Nhã" thì dùng nguyên văn không nối đuôi làm quá 60 ký tự.
+  const brandSuffix = ` | ${site.name}`;
+  const cleanBrandRepeat = (raw: string) => {
+    const t = raw.trim();
+    if (t.length > 60 && t.endsWith(brandSuffix)) {
+      const base = t.slice(0, -brandSuffix.length).trim();
+      if (/thanh nhã/i.test(base)) return base;
+    }
+    return t;
+  };
+  const rawCustomTitle = row?.title ? cleanBrandRepeat(row.title) : null;
+  // Nếu tiêu đề cũ trong seo_meta quá ngắn (< 36 ký tự, thường là SP chỉ có mã như "Hoa Giỏ - HG001 | Hoa Thanh Nhã")
+  // trong khi tiêu đề tự tạo đã giàu thông tin loại/dịp hơn thì ưu tiên bản giàu thông tin (chuẩn 45–60 ký tự).
+  const customTitle =
+    rawCustomTitle && rawCustomTitle.length < 36 && title.length + brandSuffix.length <= 60 && title.length > rawCustomTitle.replace(brandSuffix, "").length + 4
+      ? null
+      : rawCustomTitle;
+  const useAbsoluteFallback = !customTitle && title.length > 44 && /thanh nhã/i.test(title);
+  const fullTitle = customTitle || (useAbsoluteFallback ? title : `${title}${brandSuffix}`);
   return {
     ...rest,
-    title: row?.title ? { absolute: row.title } : title,
+    title: customTitle ? { absolute: customTitle } : useAbsoluteFallback ? { absolute: title } : title,
     description: desc,
     alternates: { canonical: path, ...rest.alternates },
     // Ghi đầy đủ thẻ chia sẻ (Facebook, Zalo…) cho mọi trang; openGraph của trang con thay thế hoàn toàn của layout

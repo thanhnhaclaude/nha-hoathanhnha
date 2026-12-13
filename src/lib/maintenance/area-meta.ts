@@ -84,15 +84,15 @@ const AREAS: { path: string; title: string; description: string; minFrom?: strin
   },
   {
     path: "/shop-hoa-tuoi-da-nang/",
-    title: "Shop Hoa Tươi Đà Nẵng – 2 Cửa Hàng, Giao Nhanh | Hoa Thanh Nhã",
-    description: `Shop hoa tươi Đà Nẵng: cửa hàng 396 Nguyễn Hoàng (Thanh Khê) và 24 Cẩm Chánh 4 (Cẩm Lệ). Hoa sinh nhật, khai trương, chia buồn giao trong ngày. Gọi ${P}.`,
+    title: "Shop Hoa Tươi Đà Nẵng – 2 Cửa Hàng, 60–90p | Hoa Thanh Nhã",
+    description: `Shop hoa tươi Đà Nẵng tại 396 Nguyễn Hoàng (Thanh Khê) & 24 Cẩm Chánh 4 (Cẩm Lệ). Giao 60–90 phút nội thành, gửi ảnh thật qua Zalo trước khi giao. Gọi ${P}.`,
   },
   // Tuần 1 (26/10/2026): danh mục mức A/B
   {
     path: "/shop-hoa-tuoi-gan-day/",
     // 07/11/2026: vị trí 9 nhưng 0 nhấp, đổi tiêu đề và mô tả theo đúng truy vấn "shop hoa / tiệm hoa / hoa tươi gần đây"
-    title: "Shop Hoa Tươi Gần Đây: Tìm Tiệm Hoa Gần Bạn Nhất | Hoa Thanh Nhã",
-    description: `Shop hoa, tiệm hoa tươi gần đây: xem địa chỉ cửa hàng Hoa Thanh Nhã gần bạn ở TP.HCM, Hà Nội, Đà Nẵng và các tỉnh, chỉ đường Google Maps. Gọi ${P}.`,
+    title: "Shop Hoa Tươi Gần Đây – 20 Cửa Hàng Uy Tín | Hoa Thanh Nhã",
+    description: `Tìm shop hoa, tiệm hoa tươi gần đây: 20 cửa hàng Hoa Thanh Nhã tại TP.HCM, Hà Nội, Đà Nẵng và các tỉnh, giao 60–90 phút, gửi ảnh Zalo trước giao. Gọi ${P}.`,
   },
   {
     path: "/shop-hoa-tuoi-thanh-pho-ho-chi-minh/",
@@ -112,13 +112,13 @@ const AREAS: { path: string; title: string; description: string; minFrom?: strin
   {
     path: "/hoa-khai-truong/",
     minFrom: "gio-hoa-khai-truong",
-    title: "Đặt Hoa Khai Trương: Kệ, Giỏ, Lan Hồ Điệp Từ {min} | Hoa Thanh Nhã",
-    description: `Đặt hoa khai trương: kệ hoa, giỏ hoa từ {min}, lan hồ điệp. In băng rôn miễn phí, gửi ảnh trước, giao đúng giờ làm lễ. Gọi ${P}.`,
+    title: "Đặt Hoa Khai Trương Từ {min} – Gửi Ảnh Trước | Hoa Thanh Nhã",
+    description: `Đặt hoa khai trương từ {min}: kệ hoa, giỏ hoa, lan hồ điệp. Chụp ảnh thật qua Zalo trước khi giao, miễn phí băng rôn, giao 60–90p đúng giờ lễ. Gọi ${P}.`,
   },
   {
     path: "/hoa-chia-buon/",
-    title: "Hoa Chia Buồn, Hoa Tang Lễ – Đặt Hoa Viếng Giao Gấp | Hoa Thanh Nhã",
-    description: `Đặt hoa chia buồn, vòng hoa, kệ hoa tang lễ trang nghiêm; ghi băng tang miễn phí, giao gấp tới nhà tang lễ, gửi ảnh trước khi giao. Gọi ${P}.`,
+    title: "Hoa Chia Buồn, Hoa Tang Lễ – Giao Gấp 60–90p | Hoa Thanh Nhã",
+    description: `Đặt hoa chia buồn, vòng hoa tang lễ trang nghiêm. Gửi ảnh thật qua Zalo trước khi giao, miễn phí băng tang đúng lễ nghi, giao gấp 60–90p nội thành. Gọi ${P}.`,
   },
   {
     path: "/lang-hoa-chia-buon/",

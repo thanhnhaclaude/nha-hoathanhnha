@@ -18,6 +18,7 @@
 - [từ van-hanh, rà soát 2/12] `[slug]/page.tsx` truy vấn trang, sản phẩm, danh mục 2 lần mỗi lượt xem (metadata và trang): bọc `getPageBySlug`, `getProductBySlug`, `getCategoryBySlug` bằng `cache()` của React.
 
 ## Nhật ký
+- 2026-12-13 — Chuẩn hóa SEO & GA4 đợt 2: thêm tải dự phòng GA4 sau 3,5 giây và `transport_type: "beacon"` cho sự kiện `generate_lead` (`deferred-tag-loader.tsx`); đồng bộ 14/14 mục 1.17 (`34 tỉnh thành`, VAT 8–10%, 60–90 phút) trong `llms.txt`, `site.ts`, `home-view.tsx`; chuẩn hóa Title 45–60 ký tự + VoC Meta cho `/hoa-khai-truong/`, `/hoa-chia-buon/`, `/shop-hoa-tuoi-da-nang/`, `/shop-hoa-tuoi-gan-day/` (`area-meta.ts`, `seo.ts`); thêm Schema `Florist` cho bài chi nhánh thật và `CollectionPage` + `ItemList` cho trang danh mục (`[slug]/page.tsx`) — (commit này)
 - 2026-12-12 — [từ van-hanh] Chặn rò `?t=<token>` đơn hàng vào GA4 (`google-tags.tsx`); bổ sung `alt` cho 6 ảnh tròn danh mục và gán đúng URL chi nhánh cho 20 node `Florist` trang chủ (`home-view.tsx`); thêm ô bẫy bot (honeypot) vào form đặt hoa (`checkout-form.tsx`) — (commit này)
 - 2026-12-02 — Giờ đặt đơn trong admin hết lệch +7 giờ (`formatDateTime` in theo UTC, cùng quy ước với ngày đăng bài); `?page` vượt số trang thật trả 404 ở danh mục, danh mục bài viết, /cua-hang/ (trước đó là trang rỗng index được); nhật ký bảo mật dời sang sổ Vận hành — (commit này)
 - 2026-11-08 — Phí giao về "nội thành miễn phí" ở thanh toán, giỏ hàng, đơn hàng, email, dữ liệu Google, trang chủ; `SHIPPING_FEE`, `FREE_SHIPPING_THRESHOLD` thôi dùng — (commit này)
