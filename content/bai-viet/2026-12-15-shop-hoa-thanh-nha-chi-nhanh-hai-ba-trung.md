@@ -3,7 +3,6 @@ title: Shop Hoa Thanh Nhã Hai Bà Trưng: 92 Kim Ngưu, Thanh Nhàn
 slug: shop-hoa-thanh-nha-chi-nhanh-hai-ba-trung
 description: Shop Hoa Thanh Nhã Hai Bà Trưng ở 92 Kim Ngưu, Hà Nội: giao hoa Times City, hoa tốt nghiệp Bách khoa, Kinh tế Quốc dân, hoa Giáng sinh. Gọi 0396.72.73.74.
 keyword: shop hoa Thanh Nhã Hai Bà Trưng
-draft: true # dừng theo phân tầng 1.12 (13/12/2026)
 publish: 2026-12-15 08:00
 category: dia-diem
 image: /uploads/Hoa-bo-HB153.webp

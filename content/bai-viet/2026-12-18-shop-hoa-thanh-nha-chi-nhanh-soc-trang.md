@@ -3,7 +3,6 @@ title: Shop Hoa Thanh Nhã Sóc Trăng: 33 Mai Thanh Thế, Phường 9
 slug: shop-hoa-thanh-nha-chi-nhanh-soc-trang
 description: Shop Hoa Thanh Nhã Sóc Trăng ở 33 Mai Thanh Thế: hoa viếng, kệ hoa chia buồn, lan hồ điệp chơi Tết, gửi hoa về quê cho người thân. Gọi 0396.72.73.74.
 keyword: shop hoa Thanh Nhã Sóc Trăng
-draft: true # dừng theo phân tầng 1.12 (13/12/2026)
 publish: 2026-12-18 08:00
 category: dia-diem
 image: /uploads/Hoa-chia-buon-CB026.webp
