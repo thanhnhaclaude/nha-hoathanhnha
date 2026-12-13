@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { trackEvent } from "@/lib/google";
 
 /** Trang cần tải gtag.js ngay (sự kiện mua hàng gửi lúc tải trang). */
 const IMMEDIATE = /^\/thanh-toan\/don-hang-da-nhan\//;
@@ -20,6 +21,17 @@ function inject(src: string) {
  * Các lệnh gtag/dataLayer gọi trước đó đã nằm trong hàng đợi và được gửi đủ khi file tải xong.
  */
 export function DeferredTagLoader({ gaId }: { gaId: string }) {
+  // GA4 "generate_lead" khi khách bấm Gọi / Zalo / Messenger (đa số đơn đặt qua kênh này, không qua giỏ hàng)
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      const href = a?.getAttribute("href") ?? "";
+      const method = href.startsWith("tel:") ? "phone" : /zalo\.me/.test(href) ? "zalo" : /m\.me\/|messenger\.com/.test(href) ? "messenger" : "";
+      if (method) trackEvent("generate_lead", { method, page_path: location.pathname });
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
   useEffect(() => {
     const w = window as W;
     const load = () => {
