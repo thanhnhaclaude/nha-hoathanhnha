@@ -28,6 +28,7 @@ const columns = [
     title: "Chăm sóc khách hàng",
     links: [
       { label: "Quy định chuyển phát", href: "/quy-dinh-chuyen-phat/" },
+      { label: "Điện hoa online", href: "/dien-hoa-online/" },
       { label: "Quy trình điện hoa", href: "/quy-trinh-dien-hoa/" },
       { label: "Khiếu nại - Phản hồi", href: "/gop-y-khieu-nai-phan-hoi/" },
       { label: "Khách hàng & đối tác", href: "/khach-hang-doi-tac/" },
