@@ -172,7 +172,7 @@ export function splitProductBlocks(html: string | null | undefined): ContentSegm
  */
 export function introText(html: string | null | undefined, max = 300) {
   const text = plainText(
-    (html ?? "").replace(PRODUCT_SHORTCODE, " ").replace(/<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]>/gi, " "),
+    (html ?? "").replace(PRODUCT_SHORTCODE, " ").replace(/<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]>/gi, " ").replace(/<table\b[\s\S]*?<\/table>/gi, " "),
     100_000,
   );
   if (text.length <= max) return text;
