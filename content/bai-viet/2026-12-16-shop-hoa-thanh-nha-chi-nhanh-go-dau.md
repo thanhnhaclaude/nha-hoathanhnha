@@ -3,6 +3,7 @@ title: Shop Hoa Thanh Nhã Gò Dầu: 170 Trường Chinh, Tây Ninh
 slug: shop-hoa-thanh-nha-chi-nhanh-go-dau
 description: Shop Hoa Thanh Nhã Gò Dầu ở 170 Trường Chinh: kệ hoa khai trương nhà xưởng khu công nghiệp Phước Đông, hoa sinh nhật, hoa viếng. Gọi 0396.72.73.74.
 keyword: shop hoa Thanh Nhã Gò Dầu
+draft: true # dừng theo phân tầng 1.12 (13/12/2026)
 publish: 2026-12-16 08:00
 category: dia-diem
 image: /uploads/Hoa-Khai-Truong-KT086.webp

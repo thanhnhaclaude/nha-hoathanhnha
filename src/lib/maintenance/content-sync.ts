@@ -22,6 +22,8 @@ export type Article = {
   image: string | null;
   /** "tags: hoa 20/11, tặng thầy cô" — thẻ hiển thị dưới bài, trang /the/<slug>/ */
   tags: string[];
+  /** "draft: true" — giữ bài trong database nhưng ẩn khỏi web (vd. bài chi nhánh tạm dừng theo phân tầng 1.12) */
+  draft: boolean;
   markdown: string;
 };
 
@@ -47,6 +49,7 @@ export function parseArticle(file: string): Article {
     category: meta.category || "tin-tuc",
     image: meta.image || null,
     tags: (meta.tags || "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 15),
+    draft: /^(true|1|yes|có)$/i.test(meta.draft || ""),
     markdown: m[2].trim(),
   };
 }
@@ -76,10 +79,10 @@ export async function upsertArticle(db: Connection, a: Article, html: string, po
   const [[existing]] = (await db.query("select id from pages where slug = ?", [a.slug])) as [{ id: number }[], unknown];
   await db.query(
     `insert into pages (type, slug, title, content, excerpt, image, is_published, published_at)
-     values ('post', ?, ?, ?, ?, ?, 1, ?)
+     values ('post', ?, ?, ?, ?, ?, ?, ?)
      on duplicate key update title = values(title), content = values(content), excerpt = values(excerpt),
-       image = values(image), is_published = 1, published_at = values(published_at)`,
-    [a.slug, a.title, html, a.description, a.image, publishedAt],
+       image = values(image), is_published = values(is_published), published_at = values(published_at)`,
+    [a.slug, a.title, html, a.description, a.image, a.draft ? 0 : 1, publishedAt],
   );
   const [[page]] = (await db.query("select id from pages where slug = ?", [a.slug])) as [{ id: number }[], unknown];
   const cat = postCats.find((c) => c.slug === a.category);
