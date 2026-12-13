@@ -23,6 +23,14 @@ const GROUPS: [slug: string, label: string, use: string][] = [
 
 const vnd = (n: number) => `${Math.round(n).toLocaleString("vi-VN")}₫`;
 
+/** Dòng bảng giá "từ …" theo giá thấp nhất đang bán trong DB (dùng chung cho các trang thành phố) */
+export async function priceRows(db: Connection) {
+  const prices = await minPrices(db);
+  return GROUPS.filter(([slug]) => prices.has(slug))
+    .map(([slug, label, use]) => `<tr><td><a href="/${slug}/">${label}</a></td><td>từ ${vnd(prices.get(slug)!)}</td><td>${use}</td></tr>`)
+    .join("\n");
+}
+
 async function minPrices(db: Connection) {
   const [rows] = (await db.query(
     `select c.slug, min(${PRICE}) lo from categories c join product_categories pc on pc.category_id = c.id
@@ -32,7 +40,7 @@ async function minPrices(db: Connection) {
   return new Map(rows.map((r) => [r.slug, Number(r.lo)]));
 }
 
-function html(prices: Map<string, number>) {
+function html(table: string) {
   const hub = cityHubs[SLUG];
   const tel = `<a href="tel:${site.phone}">${site.phoneDisplay}</a>`;
   const stores = hub.stores
@@ -48,9 +56,6 @@ function html(prices: Map<string, number>) {
       (a) =>
         `<tr><td><a href="/${a.slug}/">${a.name}</a></td><td>${outer.has(a.slug) ? SERVICE.deliveryProvince : SERVICE.deliveryCity}</td><td>${outer.has(a.slug) ? `${SERVICE.outerFee} tùy khoảng cách` : "Miễn phí"}</td></tr>`,
     )
-    .join("\n");
-  const table = GROUPS.filter(([slug]) => prices.has(slug))
-    .map(([slug, label, use]) => `<tr><td><a href="/${slug}/">${label}</a></td><td>từ ${vnd(prices.get(slug)!)}</td><td>${use}</td></tr>`)
     .join("\n");
   return `<p>Hoa Thanh Nhã có 2 cửa hàng hoa tươi tại Đà Nẵng, ở Thanh Khê và Cẩm Lệ. Bạn ghé chọn hoa trực tiếp, hoặc đặt online để shop cắm hoa và giao tận nơi khắp các quận: nội thành ${SERVICE.deliveryCity}, miễn phí giao, gửi ảnh hoa thật qua Zalo trước khi giao.</p>
 
@@ -100,7 +105,7 @@ ${table}
 }
 
 export async function syncDaNangPage(db: Connection): Promise<string[]> {
-  const content = html(await minPrices(db));
+  const content = html(await priceRows(db));
   const [res] = (await db.query("update pages set title = ?, content = ? where slug = ? and (content <> ? or title <> ?)", [
     TITLE,
     content,
