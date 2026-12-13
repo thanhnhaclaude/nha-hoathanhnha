@@ -21,6 +21,7 @@ import { syncCategoryCopy } from "./category-copy";
 import { syncShippingText } from "./shipping-text";
 import { syncServiceFacts } from "./service-facts";
 import { syncDienHoaPage } from "./dien-hoa-page";
+import { syncDaNangPage } from "./da-nang-page";
 import { syncMeaningLinks } from "./meaning-links";
 import { moveImportedPostsToBlog } from "./blog-category";
 import { syncAreaPostEntries, syncShopAddressBlocks, syncSystemPage } from "./shop-address-block";
@@ -58,6 +59,7 @@ export async function runMaintenance() {
     result.log.push(...(await syncNearMePage(db)));
     result.log.push(...(await syncOccasionPages(db)));
     result.log.push(...(await syncDienHoaPage(db)));
+    result.log.push(...(await syncDaNangPage(db)));
     result.log.push(...(await syncCategoryCopy(db)));
     result.log.push(...(await syncShippingText(db)));
     result.log.push(...(await syncServiceFacts(db)));
