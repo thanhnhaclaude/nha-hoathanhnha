@@ -605,7 +605,8 @@ async function ProductView({ data }: { data: NonNullable<Awaited<ReturnType<type
 
   return (
     <div className="container-x py-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {/* Mẫu "liên hệ báo giá" (giá 0): Product không có offers bị Google báo lỗi, nên không khai báo (1.14) */}
+      {price > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
       {price > 0 && <ViewItemTracker id={product.id} name={product.name} price={price} />}
       <Breadcrumbs items={[...(primaryCat ? [{ label: primaryCat.name, href: `/${primaryCat.slug}/` }] : []), { label: product.name }]} />
 
