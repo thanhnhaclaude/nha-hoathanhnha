@@ -37,7 +37,7 @@ const moreOccasions = [
 ];
 
 const steps = [
-  { title: "Chọn mẫu và giờ giao", text: "Hơn 700 mẫu theo dịp, theo ngân sách. Giao hỏa tốc 60 phút nội thành." },
+  { title: "Chọn mẫu và giờ giao", text: "Hơn 700 mẫu theo dịp, theo ngân sách. Giao hỏa tốc 60–90 phút nội thành." },
   { title: "Ghi lời chúc", text: "Shop viết thiệp tay hoặc in băng rôn đúng nội dung bạn gửi, miễn phí." },
   { title: "Nhận ảnh hoa thật", text: "Ảnh gửi qua Zalo trước khi giao. Báo lại ngay khi hoa đến tay người nhận." },
 ];
@@ -112,7 +112,7 @@ function HeroSplit() {
           <h1 id="hero-h" className="mt-5">
             <span className="eyebrow block">Shop hoa tươi Thanh Nhã · từ 2012</span>
             <span className="heading-display mt-3 block text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
-              Hoa tươi giao tận tay <span className="text-brand-strong">trong 60 phút</span>
+              Hoa tươi giao tận tay <span className="text-brand-strong">trong 60–90 phút</span>
             </span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
@@ -160,7 +160,7 @@ function HeroSplit() {
             </span>
             <span className="text-sm leading-tight">
               <span className="block font-semibold">Giao hỏa tốc</span>
-              <span className="text-muted">60 phút nội thành</span>
+              <span className="text-muted">60–90 phút nội thành</span>
             </span>
           </div>
           <div className="absolute right-4 top-4 rounded-full bg-surface/95 px-3 py-1.5 text-xs font-semibold text-leaf shadow ring-1 ring-border">

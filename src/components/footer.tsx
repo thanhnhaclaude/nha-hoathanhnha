@@ -59,7 +59,7 @@ export function Footer() {
         <div className="mb-12 rounded-[2rem] bg-brand-strong px-6 py-8 text-white shadow-[0_24px_50px_-24px_rgba(31,26,23,0.5)] sm:px-10 md:flex md:items-center md:justify-between md:gap-8">
           <div>
             <p className="font-display text-2xl font-bold sm:text-3xl">Cần hoa gấp hôm nay?</p>
-            <p className="mt-1 text-sm text-white/85 sm:text-base">Florist tư vấn mẫu theo ngân sách, giao hỏa tốc 60 phút nội thành.</p>
+            <p className="mt-1 text-sm text-white/85 sm:text-base">Florist tư vấn mẫu theo ngân sách, giao hỏa tốc 60–90 phút nội thành.</p>
           </div>
           <div className="mt-5 flex flex-wrap gap-3 md:mt-0 md:shrink-0">
             <a href={`tel:${site.phone}`} className="btn bg-white px-6 text-base text-brand-strong hover:bg-white/90">

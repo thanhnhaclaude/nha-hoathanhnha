@@ -14,7 +14,7 @@ export function Header() {
           <p className="truncate font-medium">{site.promo}</p>
           <div className="hidden shrink-0 items-center gap-5 md:flex">
             <span className="hidden items-center gap-1.5 lg:inline-flex">
-              <Zap className="size-3.5" aria-hidden /> Giao hỏa tốc 60 phút nội thành
+              <Zap className="size-3.5" aria-hidden /> Giao hỏa tốc 60–90 phút nội thành
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Clock className="size-3.5" aria-hidden /> {site.hours}
