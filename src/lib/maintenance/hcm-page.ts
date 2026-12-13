@@ -71,7 +71,7 @@ export async function syncHcmPage(db: Connection): Promise<string[]> {
   const shops = SHOP_LIST.filter((s) => s.prov === "HỒ CHÍ MINH").length;
   await db.query("update categories set description = ? where slug = ?", [html(await priceRows(db)), SLUG]);
   await db.query("update seo_meta set title = ?, description = ? where path = ?", [
-    `Shop Hoa Tươi TPHCM – ${shops} Chi Nhánh Các Quận, Giao Nhanh | Hoa Thanh Nhã`,
+    `Shop Hoa Tươi TPHCM – ${shops} Chi Nhánh, 60–90p | Hoa Thanh Nhã`,
     `Shop hoa tươi TP.HCM: ${shops} chi nhánh ở mọi quận, huyện. Giao nội thành ${SERVICE.deliveryCity}, miễn phí, gửi ảnh hoa thật trước khi giao. Gọi ${site.phoneDisplay}.`,
     `/${SLUG}/`,
   ]);

@@ -23,6 +23,7 @@ import { syncServiceFacts } from "./service-facts";
 import { syncDienHoaPage } from "./dien-hoa-page";
 import { syncDaNangPage } from "./da-nang-page";
 import { syncHcmPage } from "./hcm-page";
+import { syncHanoiPage } from "./hanoi-page";
 import { syncMeaningLinks } from "./meaning-links";
 import { moveImportedPostsToBlog } from "./blog-category";
 import { syncAreaPostEntries, syncShopAddressBlocks, syncSystemPage } from "./shop-address-block";
@@ -56,6 +57,7 @@ export async function runMaintenance() {
     result.log.push(...(await syncAreaMeta(db)));
     result.log.push(...(await syncDescriptions(db)));
     result.log.push(...(await syncHcmPage(db)));
+    result.log.push(...(await syncHanoiPage(db)));
     result.log.push(...(await syncSeasonalPages(db)));
     result.log.push(...(await fillEmptyCategories(db)));
     result.log.push(...(await syncNearMePage(db)));

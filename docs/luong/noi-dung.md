@@ -23,6 +23,7 @@
 - Đổi "Thị Mười" thành "Dương Thị Mười" trong `city-pages.ts`, `area-meta.ts` sau khi shop xác nhận tên đường.
 
 ## Nhật ký
+- 2026-12-13 — Nâng cấp trang trụ cột Hà Nội `/shop-hoa-tuoi-ha-noi/` (`hanoi-page.ts`, 12 chi nhánh nội thành, bảng giá tự động, hướng dẫn giao bệnh viện/văn phòng/nhà tang lễ Hà Nội, FAQ chuẩn 1.17, Title 59 ký tự) và rút gọn Title TP.HCM về 58 ký tự (`hcm-page.ts`, 2.03) — (commit này)
 - 2026-11-08 — [từ giao-dien] Chữ phí giao về một chính sách: 30 mô tả sản phẩm, trang Quy định chuyển phát, bài cũ qua `maintenance/shipping-text.ts`; 2 bài blog, trang hoa khai trương — (commit này)
 - 2026-11-06 — Thêm 4 bài blog theo từ khóa có nhu cầu (Plan.xlsx): hoa cám ơn (21/11), hoa kỷ niệm ngày cưới (28/11), hoa chúc mừng 22/12 (12/12), hoa chúc mừng đại hội (27/3/2027) — (commit này)
 - 2026-11-06 — Khối bài liên quan bỏ bài cửa hàng của khu vực khác (`getGuidePosts`) — (commit này)
