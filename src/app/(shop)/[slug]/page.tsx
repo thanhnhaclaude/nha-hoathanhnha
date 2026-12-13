@@ -151,6 +151,7 @@ export default async function SlugPage({ params, searchParams }: Props) {
     openingHours: "Mo-Su 06:00-21:00",
     priceRange: "300.000₫ - 5.000.000₫",
     address: { "@type": "PostalAddress", streetAddress: addr, addressCountry: "VN" },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop?.name ?? site.name} ${addr}`)}`,
     parentOrganization: { "@id": `${site.url}/#organization` },
   }));
 
@@ -423,6 +424,7 @@ async function CmsView({ page }: { page: Page }) {
         telephone: "+84" + site.phone.replace(/^0/, ""),
         openingHours: "Mo-Su 06:00-21:00",
         address: { "@type": "PostalAddress", streetAddress: st.street, addressLocality: st.city, addressCountry: "VN" },
+        hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${st.street}, ${st.city}`)}`,
         parentOrganization: { "@id": `${site.url}/#organization` },
       },
     }));

@@ -55,6 +55,9 @@ const reasons = [
  * Dữ liệu có cấu trúc cho trang chủ: tên website (WebSite) và doanh nghiệp (Florist – một loại LocalBusiness)
  * kèm từng cửa hàng, giúp Google hiển thị đúng tên thương hiệu và hỗ trợ tìm kiếm địa phương ("shop hoa gần đây").
  */
+/** Link Google Maps tìm theo tên + địa chỉ (chưa có link hồ sơ Maps riêng của từng chi nhánh). */
+const mapUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
 function homeJsonLd() {
   const org = `${site.url}/#organization`;
   const contact = { telephone: "+84" + site.phone.replace(/^0/, ""), openingHours: "Mo-Su 06:00-21:00", priceRange: "300.000₫ - 5.000.000₫" };
@@ -88,6 +91,7 @@ function homeJsonLd() {
             image: `${site.url}/brand/banner2.webp`,
             ...contact,
             address: { "@type": "PostalAddress", streetAddress: street, addressLocality: city, addressCountry: "VN" },
+            hasMap: mapUrl(`${site.name} ${street}, ${city}`),
           };
         }),
       ),
