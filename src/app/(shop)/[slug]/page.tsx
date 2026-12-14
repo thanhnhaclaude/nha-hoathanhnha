@@ -53,6 +53,17 @@ async function getVisibleCms(slug: string) {
   return cms;
 }
 
+// 1.02 (GSC 14/12/2026): 125 SP tên "Hoa Khai Trương - Biển Xanh - KT120" mở đầu bằng đúng tên danh mục nên tranh hạng
+// "đặt hoa khai trương" với /hoa-khai-truong/. Đưa tên mẫu + mã lên đầu, danh mục ra sau, giữ ≤44 ký tự để cộng đuôi thương hiệu vẫn ≤60.
+function modelFirstTitle(name: string, price: number) {
+  const m = name.match(/^(.+?)\s+[-–]\s+(.+?)\s+[-–]\s+([A-Z]{1,4}\d{2,4})$/);
+  if (!m) return null;
+  const [, group, model, code] = m;
+  const head = `${model} ${code} – `;
+  const priceK = price > 0 ? ` ${(price / 1000).toLocaleString("vi-VN")}K` : "";
+  return [`${head}Mẫu ${group}${priceK}`, `${head}Mẫu ${group}`, `${head}${group}`].find((t) => t.length <= 44) ?? null;
+}
+
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { page } = parseListingParams(await searchParams);
@@ -76,9 +87,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     const kind = categories.find((c) => !c.slug.startsWith("shop-hoa-tuoi-"))?.name;
     // Chuẩn /seo-chuan-google (Title 45–60 ký tự): sản phẩm tên ngắn (vd. "Hoa Giỏ – HG001") tự bổ sung loại/dịp
     const enrichedTitle =
-      product.name.length < 30 && kind && !product.name.toLocaleLowerCase("vi").includes(kind.toLocaleLowerCase("vi"))
+      modelFirstTitle(product.name, effectivePrice(product)) ??
+      (product.name.length < 30 && kind && !product.name.toLocaleLowerCase("vi").includes(kind.toLocaleLowerCase("vi"))
         ? `${product.name} – ${kind}`
-        : product.name;
+        : product.name);
     return seoMetadata(path, {
       title: enrichedTitle,
       description: generic
@@ -620,6 +632,8 @@ async function ProductView({ data }: { data: NonNullable<Awaited<ReturnType<type
     getProductTags(product.id),
   ]);
   const primaryCat = categories.find((c) => c.parentId != null) ?? categories[0];
+  // Link "đặt <danh mục>" từ SP về danh mục mua hàng (1.02), bỏ qua danh mục khu vực shop-hoa-tuoi-*
+  const buyCat = categories.find((c) => !c.slug.startsWith("shop-hoa-tuoi-"));
   const shipping = shippingConfig();
 
   const jsonLd = {
@@ -691,6 +705,15 @@ async function ProductView({ data }: { data: NonNullable<Awaited<ReturnType<type
 
           {product.shortDescription && (
             <div className="prose-shop text-[15px] text-muted" dangerouslySetInnerHTML={{ __html: cleanHtml(product.shortDescription, { imgAlt: product.name }) }} />
+          )}
+
+          {buyCat && (
+            <p className="text-sm text-muted">
+              Xem đủ mẫu và bảng giá:{" "}
+              <Link href={`/${buyCat.slug}/`} className="font-medium text-brand-strong underline">
+                đặt {buyCat.name.toLocaleLowerCase("vi")}
+              </Link>
+            </p>
           )}
 
           {price > 0 ? (
