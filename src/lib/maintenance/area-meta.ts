@@ -115,6 +115,19 @@ const AREAS: { path: string; title: string; description: string; minFrom?: strin
     title: "Đặt Hoa Khai Trương Từ {min} – Gửi Ảnh Trước | Hoa Thanh Nhã",
     description: `Đặt hoa khai trương từ {min}: kệ hoa, giỏ hoa, lan hồ điệp. Chụp ảnh thật qua Zalo trước khi giao, miễn phí băng rôn, giao 60–90p đúng giờ lễ. Gọi ${P}.`,
   },
+  // GSC 14/12/2026: "giỏ hoa khai trương để bàn" 69 hiển thị, "kệ hoa khai trương (hiện đại)" 94 hiển thị, 0 click; Title cũ 34–35 ký tự, mô tả lấy nhầm đoạn đầu bài
+  {
+    path: "/gio-hoa-khai-truong/",
+    minFrom: "gio-hoa-khai-truong",
+    title: "Giỏ Hoa Khai Trương Để Bàn, Từ {min} | Hoa Thanh Nhã",
+    description: `Giỏ hoa khai trương để bàn từ {min}: hoa màu may mắn, tặng thiệp, băng rôn, gửi ảnh thật qua Zalo trước giao, giao 60–90p nội thành. Gọi ${P}.`,
+  },
+  {
+    path: "/ke-hoa-khai-truong/",
+    minFrom: "ke-hoa-khai-truong",
+    title: "Kệ Hoa Khai Trương Hiện Đại, Từ {min} | Hoa Thanh Nhã",
+    description: `Kệ hoa khai trương hiện đại từ {min}: in băng rôn miễn phí, dựng tận nơi trước giờ khai trương, gửi ảnh thật qua Zalo trước giao. Gọi ${P}.`,
+  },
   {
     path: "/hoa-chia-buon/",
     title: "Hoa Chia Buồn, Hoa Tang Lễ – Giao Gấp 60–90p | Hoa Thanh Nhã",

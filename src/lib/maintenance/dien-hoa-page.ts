@@ -87,7 +87,7 @@ export async function syncDienHoaPage(db: Connection): Promise<string[]> {
     `insert into seo_meta (path, title, description) values (?, ?, ?) on duplicate key update title = values(title), description = values(description)`,
     [
       `/${SLUG}/`,
-      "Điện Hoa Online Toàn Quốc – Đặt Hoa Tươi, Gửi Hoa Tận Nơi | Hoa Thanh Nhã",
+      "Điện Hoa Online – Gửi Hoa Tận Nơi Toàn Quốc | Hoa Thanh Nhã",
       `Điện hoa online: đặt hoa tươi, gửi hoa tận nơi ${SERVICE.deliveryCity} nội thành, giao trong ngày, gửi ảnh hoa thật trước khi giao. ${storeCount} cửa hàng. Gọi ${site.phoneDisplay}.`,
     ],
   );

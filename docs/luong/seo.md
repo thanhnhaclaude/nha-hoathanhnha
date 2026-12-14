@@ -15,6 +15,7 @@
 - [từ van-hanh] Chạy `npm run seo:indexnow -- /slug/` bằng PowerShell, không dùng Git Bash (đường dẫn bị đổi; script nay từ chối thay vì gửi cả sitemap).
 
 ## Nhật ký
+- 2026-12-14 — Rà soát kế hoạch: Title + mô tả riêng cho /gio-hoa-khai-truong/ ("để bàn") và /ke-hoa-khai-truong/ ("hiện đại") theo truy vấn GSC 14/12 (trước 34–35 ký tự, mô tả lấy nhầm đoạn đầu bài); Title /dien-hoa-online/ 73 → 59 ký tự. Mốc đo: `reports/gsc-truy-van-2026-12-14.csv`, đo lại sau 3–4 tuần — (commit này)
 - 2026-12-02 — [từ van-hanh] `?page` vượt số trang thật (vd. /hoa-bo/?page=99999) nay trả 404; trước đó trả 200, tự canonical, Google index được. Đề xuất `site-health.yml` dời sang sổ Vận hành — (commit này)
 - 2026-11-07 — Lộ trình dòng 20–21: tiêu đề /hoa-khai-truong/ thêm "Đặt", tiêu đề và mô tả /shop-hoa-tuoi-gan-day/ theo truy vấn "gần đây"; mô tả sản phẩm bỏ đoạn "ƯU ĐÃI ĐẶC BIỆT" lặp ở khoảng 500 trang (tự viết theo tên, loại, giá). Thêm `seo:gsc -- --dump-queries`. Mốc đo: GSC 07/11 (CB018 vị trí 4, 0 nhấp; gần đây vị trí 9), đo lại sau 3–4 tuần — (commit này)
 - 2026-11-06 — `npm run seo:watch` (scripts/site-watch.ts): báo bài lên web, index Google, web/CSDL lỗi, SSL, lỗ hổng npm; tác vụ hẹn giờ "hoathanhnha-theo-doi-web" trong app Claude chạy mỗi giờ và đẩy thông báo. Tách đăng nhập Google sang scripts/gsc-auth.ts — (commit này)
