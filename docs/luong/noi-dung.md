@@ -23,6 +23,7 @@
 - Đổi "Thị Mười" thành "Dương Thị Mười" trong `city-pages.ts`, `area-meta.ts` sau khi shop xác nhận tên đường.
 
 ## Nhật ký
+- 2026-12-15 — Nâng cấp tiếp 4 trang thành phố cầu Ads cao trong `city-hub-pages.ts` (2.03): Buôn Ma Thuột (2 chi nhánh Đắk Lắk, Title 57c), Vũng Tàu (2 chi nhánh BR-VT, Title 58c), Huế (2 chi nhánh Huế, Title 53c), Biên Hòa (10 chi nhánh Đồng Nai, Title 58c) kèm bảng giá tự động, điểm giao đặc thù & FAQ chuẩn 1.17 — (commit này)
 - 2026-12-14 — 2.03 trang Đà Lạt `/shop-hoa-tuoi-da-lat/` (3 chi nhánh Lâm Đồng) và Nha Trang `/shop-hoa-tuoi-nha-trang/` (4 chi nhánh Khánh Hòa) viết riêng (`city-hub-pages.ts`): bảng chi nhánh, bảng giá tự động, nơi giao hay đặt, FAQ theo 1.17, Title 58/59 ký tự (Nha Trang trước 62) — (commit này)
 - 2026-12-13 — Nâng cấp trang trụ cột Hà Nội `/shop-hoa-tuoi-ha-noi/` (`hanoi-page.ts`, 12 chi nhánh nội thành, bảng giá tự động, hướng dẫn giao bệnh viện/văn phòng/nhà tang lễ Hà Nội, FAQ chuẩn 1.17, Title 59 ký tự) và rút gọn Title TP.HCM về 58 ký tự (`hcm-page.ts`, 2.03) — (commit này)
 - 2026-11-08 — [từ giao-dien] Chữ phí giao về một chính sách: 30 mô tả sản phẩm, trang Quy định chuyển phát, bài cũ qua `maintenance/shipping-text.ts`; 2 bài blog, trang hoa khai trương — (commit này)

@@ -1,6 +1,7 @@
 /**
- * Kế hoạch SEO 2.03 (tiếp sau TP.HCM, Hà Nội): trang thành phố du lịch Đà Lạt và Nha Trang liệt kê chi nhánh thật
- * cùng tỉnh (SHOP_LIST, shop xác nhận 5/11/2026), bảng giá thật từ DB, nơi giao thường gặp, FAQ theo bảng cam kết 1.17.
+ * Kế hoạch SEO 2.03 (tiếp sau TP.HCM, Hà Nội): các trang thành phố cầu cao (Đà Lạt, Nha Trang, Buôn Ma Thuột,
+ * Vũng Tàu, Huế, Biên Hòa/Đồng Nai) liệt kê chi nhánh thật cùng tỉnh (SHOP_LIST, shop xác nhận 5/11/2026),
+ * bảng giá thật từ DB, nơi giao đặc thù từng địa phương, FAQ theo bảng cam kết 1.17.
  * Ghi đè mô tả mẫu chung của syncCityPages nên phải chạy sau syncCityPages/syncAreaMeta. Chạy lặp lại an toàn.
  */
 import type { Connection } from "mysql2/promise";
@@ -57,11 +58,90 @@ const HUBS: Hub[] = [
     title: "Shop Hoa Tươi Nha Trang – Giao Nhanh 60–90p | Hoa Thanh Nhã",
     description: `Shop hoa tươi Nha Trang tại 76 Lê Hồng Phong: hoa sinh nhật, khai trương, chia buồn giao ${SERVICE.deliveryCity}, gửi ảnh thật qua Zalo trước giao. Gọi ${site.phoneDisplay}.`,
   },
+  {
+    slug: "shop-hoa-tuoi-buon-ma-thuot",
+    city: "Buôn Ma Thuột",
+    province: "Đắk Lắk",
+    pages: ["shop-hoa-tuoi-buon-ma-thuot", "shop-hoa-tuoi-dak-lak"],
+    intro:
+      "Hoa Thanh Nhã có 2 chi nhánh ngay tại Buôn Ma Thuột (136 QL14 Tân Thành và 561 Hà Huy Tập), thuận tiện cắm và giao hoa tươi trong ngày cho toàn bộ các phường trung tâm cũng như gửi hoa từ xa về cho gia đình, đối tác tại Đắk Lắk.",
+    places: [
+      "<strong>Cửa hàng, công ty, ngân hàng khai trương:</strong> khu vực đường Lê Duẩn, Nguyễn Tất Thành, Phan Chu Trinh, ngã 6 Buôn Ma Thuột — giao và dựng kệ hoa đúng giờ lễ, in băng rôn miễn phí.",
+      "<strong>Bệnh viện &amp; trường đại học:</strong> Bệnh viện Đa khoa vùng Tây Nguyên, Bệnh viện Thiện Hạnh, Đại học Tây Nguyên — giỏ hoa thăm hỏi gọn nhẹ, hoa tốt nghiệp tươi mới.",
+      "<strong>Nhà hàng, khách sạn, quán cà phê trung tâm:</strong> hoa bó sinh nhật, kỷ niệm, hoa bàn tiệc giao tận lễ tân theo giờ hẹn.",
+      "<strong>Hoa chia buồn:</strong> giao gấp vòng hoa, kệ hoa viếng trang trọng tới tư gia và nhà tang lễ trên địa bàn.",
+    ],
+    outer: "các huyện Cư M'gar, Krông Pắc, Buôn Hồ, Ea Kar, Krông Ana và vùng lân cận",
+    title: "Shop Hoa Tươi Buôn Ma Thuột – Giao 60–90p | Hoa Thanh Nhã",
+    description: `Shop hoa tươi Buôn Ma Thuột (136 QL14 & 561 Hà Huy Tập): hoa sinh nhật, khai trương, chia buồn giao ${SERVICE.deliveryCity}, gửi ảnh Zalo trước giao. Gọi ${site.phoneDisplay}.`,
+  },
+  {
+    slug: "shop-hoa-tuoi-vung-tau",
+    city: "Vũng Tàu",
+    province: "Bà Rịa – Vũng Tàu",
+    pages: ["shop-hoa-tuoi-vung-tau", "shop-hoa-tuoi-ba-ria"],
+    intro:
+      "Chi nhánh 462 Bình Giã (Nguyễn An Ninh, Vũng Tàu) và chi nhánh 89 Hà Huy Giáp (TP. Bà Rịa) nhận cắm và giao hoa tươi trong ngày khắp khu Bãi Trước, Bãi Sau, trung tâm hành chính Bà Rịa và các khu công nghiệp dầu khí.",
+    places: [
+      "<strong>Khách sạn, resort ven biển Bãi Sau – Bãi Trước:</strong> giao tận sảnh lễ tân cho khách du lịch đặt hoa sinh nhật, cầu hôn, kỷ niệm ngày cưới.",
+      "<strong>Văn phòng dầu khí, cảng biển &amp; khai trương cửa hàng:</strong> kệ hoa chúc mừng, chậu lan hồ điệp sang trọng, hỗ trợ xuất hóa đơn VAT 8–10% khi công ty báo lúc đặt.",
+      "<strong>Bệnh viện &amp; khu dân cư:</strong> Bệnh viện Vũng Tàu, các khu đô thị Chí Linh, Trung tâm Đô thị mới — giao nội thành miễn phí.",
+      "<strong>Hoa chia buồn:</strong> giao nhanh vòng hoa, kệ hoa tang lễ trang nghiêm tới tư gia, nhà tang lễ đúng giờ viếng.",
+    ],
+    outer: "TP. Bà Rịa, Phú Mỹ, Long Điền, Đất Đỏ, Châu Đức và Xuyên Mộc",
+    title: "Shop Hoa Tươi Vũng Tàu – Giao Nhanh 60–90p | Hoa Thanh Nhã",
+    description: `Shop hoa tươi Vũng Tàu tại 462 Bình Giã & chi nhánh Bà Rịa: hoa khai trương, sinh nhật, chia buồn giao ${SERVICE.deliveryCity}, gửi ảnh Zalo trước giao. Gọi ${site.phoneDisplay}.`,
+  },
+  {
+    slug: "shop-hoa-tuoi-hue",
+    city: "Huế",
+    province: "Thành phố Huế",
+    pages: ["shop-hoa-tuoi-hue", "shop-hoa-tuoi-thua-thien-hue"],
+    intro:
+      "Chi nhánh 74A Hai Bà Trưng (Vĩnh Ninh, ngay trung tâm TP. Huế) và điểm giao Phú Vang chuyên cắm hoa tươi mới mỗi ngày, phục vụ khách đặt hoa nội thành Huế hai bờ sông Hương và khách ở xa gửi tặng người thân.",
+    places: [
+      "<strong>Bệnh viện &amp; trường đại học:</strong> Bệnh viện Trung ương Huế, Bệnh viện Đại học Y Dược Huế, các trường thuộc Đại học Huế — giao nhanh giỏ hoa thăm hỏi, bó hoa tốt nghiệp.",
+      "<strong>Khách sạn, nhà hàng dọc sông Hương &amp; đường Lê Lợi, Hùng Vương:</strong> hoa sinh nhật, hoa sự kiện, hoa chúc mừng giao tận nơi theo giờ hẹn.",
+      "<strong>Cửa hàng, văn phòng khai trương:</strong> kệ hoa, lẵng hoa khai trương kèm băng rôn miễn phí, chụp ảnh thật gửi duyệt trước khi giao.",
+      "<strong>Hoa chia buồn:</strong> vòng hoa, kệ hoa viếng trang nhã đúng lễ nghi địa phương, giao gấp tới tư gia và nhà tang lễ.",
+    ],
+    outer: "Hương Thủy, Hương Trà, Phú Vang, Phú Lộc, Quảng Điền và Phong Điền",
+    title: "Shop Hoa Tươi Huế – Giao Nhanh 60–90p | Hoa Thanh Nhã",
+    description: `Shop hoa tươi Huế tại 74A Hai Bà Trưng, Vĩnh Ninh: hoa sinh nhật, khai trương, chia buồn giao ${SERVICE.deliveryCity}, gửi ảnh Zalo trước khi giao. Gọi ${site.phoneDisplay}.`,
+  },
+  {
+    slug: "shop-hoa-tuoi-bien-hoa",
+    city: "Biên Hòa",
+    province: "Đồng Nai",
+    pages: [
+      "shop-hoa-tuoi-bien-hoa",
+      "shop-hoa-tuoi-long-khanh",
+      "shop-hoa-tuoi-long-thanh",
+      "shop-hoa-tuoi-trang-bom",
+      "shop-hoa-tuoi-nhon-trach",
+      "shop-hoa-tuoi-vinh-cuu",
+      "shop-hoa-tuoi-xuan-loc",
+      "shop-hoa-tuoi-thong-nhat",
+      "shop-hoa-tuoi-dinh-quan",
+      "shop-hoa-tuoi-cam-my",
+    ],
+    intro:
+      "Với 10 chi nhánh phủ khắp Biên Hòa, Long Khánh, Long Thành, Trảng Bom, Nhơn Trạch và các huyện Đồng Nai, Hoa Thanh Nhã cắm hoa tại chi nhánh gần người nhận nhất để giữ hoa luôn tươi và giao đúng giờ cho cả khách lẻ lẫn doanh nghiệp khu công nghiệp.",
+    places: [
+      "<strong>Khu công nghiệp &amp; doanh nghiệp Đồng Nai:</strong> KCN Amata, Biên Hòa 2, Loteco, Long Thành, Nhơn Trạch, Giang Điền — chuyên kệ hoa khai trương, hoa sự kiện, hỗ trợ xuất hóa đơn đỏ VAT 8–10%.",
+      "<strong>Trung tâm Biên Hòa &amp; khu dân cư:</strong> đường Phạm Văn Thuận, Đồng Khởi, Võ Thị Sáu, Nguyễn Ái Quốc, khu đô thị Aqua City — giao miễn phí nội thành.",
+      "<strong>Bệnh viện lớn:</strong> Bệnh viện Đa khoa Đồng Nai, Bệnh viện Đa khoa Thống Nhất, Bệnh viện Quốc tế Hoàn Mỹ — giao giỏ hoa chúc mừng, thăm hỏi.",
+      "<strong>Hoa chia buồn:</strong> giao nhanh vòng hoa, kệ hoa tang lễ từ chi nhánh gần nhất trong 10 điểm tại Đồng Nai.",
+    ],
+    outer: "các xã xa trung tâm Biên Hòa và khu vực huyện thuộc tỉnh Đồng Nai",
+    title: "Shop Hoa Tươi Biên Hòa – Giao Nhanh 60–90p | Hoa Thanh Nhã",
+    description: `Shop hoa tươi Biên Hòa (33 Điểu Xiển) & 10 chi nhánh khắp Đồng Nai: hoa khai trương, sinh nhật, chia buồn giao ${SERVICE.deliveryCity}, gửi ảnh Zalo trước giao. Gọi ${site.phoneDisplay}.`,
+  },
 ];
 
 const shopsOf = (h: Hub) => h.pages.map((p) => SHOP_LIST.find((s) => s.page === p)).filter((s) => s != null);
-// Bỏ Plus Code (vd. "R495+5FG, ") và mã bưu chính ở địa chỉ hiển thị
-const street = (addr: string) => addr.replace(/^[A-Z0-9]{4}\+[A-Z0-9]{2,3},\s*/, "").replace(/\s+\d{6}$/, "");
+// Bỏ Plus Code (vd. "R495+5FG, " hoặc "6957+34Q ") và mã bưu chính ở địa chỉ hiển thị
+const street = (addr: string) => addr.replace(/^[A-Z0-9]{4}\+[A-Z0-9]{2,3}[,\s]+/, "").replace(/\s+\d{6}$/, "");
 
 function html(h: Hub, table: string) {
   const tel = `<a href="tel:${site.phone}">${site.phoneDisplay}</a>`;
