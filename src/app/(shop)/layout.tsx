@@ -13,7 +13,9 @@ export default function ShopLayout({ children }: LayoutProps<"/">) {
       <main id="main" className="flex-1">
         {children}
       </main>
-      <Footer />
+      <div className="pb-16 lg:pb-0">
+        <Footer />
+      </div>
       <FloatingContact />
     </CartProvider>
   );

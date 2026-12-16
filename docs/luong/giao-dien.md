@@ -1,7 +1,7 @@
 # Sổ luồng Giao diện & cửa hàng
 
 ## Trạng thái hiện tại
-- Trang chủ mới (bản A), header và footer mới (9b507a1).
+- Giao diện mới Phiên bản 3 (Bán hàng chuyển đổi cao — header tìm kiếm & cam kết 1.17, hero + hộp chọn dịp 5 giây, bộ lọc nhanh Dịp & Ngân sách, thẻ SP có sẵn Đặt ngay + Zalo, thanh chốt đơn dính đáy mobile); bản gốc lưu vĩnh viễn tại nhánh `backup/ui-goc-2026-12-16` và tag `ui-goc-2026-12-16` để hoàn tác 1 lệnh khi cần.
 - Nút gọi/Zalo/Messenger bo tròn trong mô tả sản phẩm (9bf7b16).
 - Trang danh mục, sản phẩm, bài viết, khu vực cache CDN 5 phút; trang chủ ISR 5 phút.
 
@@ -18,6 +18,7 @@
 - [từ van-hanh, rà soát 2/12] `[slug]/page.tsx` truy vấn trang, sản phẩm, danh mục 2 lần mỗi lượt xem (metadata và trang): bọc `getPageBySlug`, `getProductBySlug`, `getCategoryBySlug` bằng `cache()` của React.
 
 ## Nhật ký
+- 2026-12-16 — Áp dụng giao diện Phiên bản 3 (Bán hàng chuyển đổi cao) sau khi chủ shop duyệt từ 3 bản demo: lưu bản gốc tại nhánh `backup/ui-goc-2026-12-16` & tag `ui-goc-2026-12-16`; cập nhật `header.tsx`, `product-card.tsx` (thêm nút Đặt ngay + Zalo trực tiếp, badge Giao 60–90p), `home-view.tsx` + `home-catalog-tabs.tsx` (hero + hộp chọn dịp 5s + lọc ngân sách + banner Zalo/Gọi), `floating-contact.tsx` (thanh dính đáy mobile), `[slug]/page.tsx` (nút Zalo xanh & khung cam kết 1.17/VAT); giữ nguyên 100% JSON-LD, SEO & LCP — (commit này)
 - 2026-12-13 — Chuẩn hóa SEO & GA4 đợt 2: thêm tải dự phòng GA4 sau 3,5 giây và `transport_type: "beacon"` cho sự kiện `generate_lead` (`deferred-tag-loader.tsx`); đồng bộ 14/14 mục 1.17 (`34 tỉnh thành`, VAT 8–10%, 60–90 phút) trong `llms.txt`, `site.ts`, `home-view.tsx`; chuẩn hóa Title 45–60 ký tự + VoC Meta cho `/hoa-khai-truong/`, `/hoa-chia-buon/`, `/shop-hoa-tuoi-da-nang/`, `/shop-hoa-tuoi-gan-day/` (`area-meta.ts`, `seo.ts`); thêm Schema `Florist` cho bài chi nhánh thật và `CollectionPage` + `ItemList` cho trang danh mục (`[slug]/page.tsx`) — (commit này)
 - 2026-12-12 — [từ van-hanh] Chặn rò `?t=<token>` đơn hàng vào GA4 (`google-tags.tsx`); bổ sung `alt` cho 6 ảnh tròn danh mục và gán đúng URL chi nhánh cho 20 node `Florist` trang chủ (`home-view.tsx`); thêm ô bẫy bot (honeypot) vào form đặt hoa (`checkout-form.tsx`) — (commit này)
 - 2026-12-02 — Giờ đặt đơn trong admin hết lệch +7 giờ (`formatDateTime` in theo UTC, cùng quy ước với ngày đăng bài); `?page` vượt số trang thật trả 404 ở danh mục, danh mục bài viết, /cua-hang/ (trước đó là trang rỗng index được); nhật ký bảo mật dời sang sổ Vận hành — (commit này)

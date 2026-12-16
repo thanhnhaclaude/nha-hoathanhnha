@@ -722,26 +722,34 @@ async function ProductView({ data }: { data: NonNullable<Awaited<ReturnType<type
           <WishlistButton item={{ id: product.id, slug: product.slug, name: product.name, image: product.images[0] ?? null, price }} />
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <a href={`tel:${site.phone}`} className="btn-leaf h-12">
+            <a
+              href={`tel:${site.phone}`}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0f766e] px-5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#115e59]"
+            >
               <Phone className="size-4" aria-hidden /> Gọi {site.phoneDisplay}
             </a>
-            <a href={site.zalo} target="_blank" rel="noopener noreferrer" className="btn-outline h-12">
-              <ZaloIcon className="size-5 rounded" /> Tư vấn qua Zalo
+            <a
+              href={site.zalo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0068ff] px-5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#0055d4]"
+            >
+              <ZaloIcon className="size-5 rounded" /> Chat Zalo mẫu này
             </a>
           </div>
 
-          <ul className="grid gap-3 rounded-2xl bg-surface-muted p-5 text-sm sm:grid-cols-2">
-            <li className="flex gap-3">
-              <Truck className="size-5 shrink-0 text-brand-strong" aria-hidden /> Giao hỏa tốc 60–90 phút
+          <ul className="grid gap-3 rounded-xl border border-[#e5e7eb] bg-[#f9fafb] p-4 text-sm sm:grid-cols-2">
+            <li className="flex items-start gap-2.5">
+              <Truck className="mt-0.5 size-4 shrink-0 text-[#e8590c]" aria-hidden /> Giao nội thành 60–90p miễn phí
             </li>
-            <li className="flex gap-3">
-              <Gift className="size-5 shrink-0 text-brand-strong" aria-hidden /> Tặng thiệp & băng rôn miễn phí
+            <li className="flex items-start gap-2.5">
+              <Gift className="mt-0.5 size-4 shrink-0 text-[#e8590c]" aria-hidden /> Tặng thiệp &amp; băng rôn miễn phí
             </li>
-            <li className="flex gap-3">
-              <Camera className="size-5 shrink-0 text-brand-strong" aria-hidden /> Chụp ảnh hoa trước khi giao
+            <li className="flex items-start gap-2.5">
+              <Camera className="mt-0.5 size-4 shrink-0 text-[#e8590c]" aria-hidden /> Gửi ảnh hoa thật qua Zalo trước giao
             </li>
-            <li className="flex gap-3">
-              <ShieldCheck className="size-5 shrink-0 text-brand-strong" aria-hidden /> Không đúng mẫu – không thanh toán
+            <li className="flex items-start gap-2.5">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#e8590c]" aria-hidden /> Đổi trả 24h · Xuất hóa đơn VAT 8–10%
             </li>
           </ul>
         </div>

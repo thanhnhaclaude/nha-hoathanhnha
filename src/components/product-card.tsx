@@ -1,18 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Gift } from "lucide-react";
 import { effectivePrice, formatVND } from "@/lib/format";
 import type { ProductCardData } from "@/lib/queries";
+import { site } from "@/lib/site";
 
 export function ProductCard({ product, priority = false }: { product: ProductCardData; priority?: boolean }) {
   const price = effectivePrice(product);
   const onSale = price < product.price;
   const discount = onSale ? Math.round((1 - price / product.price) * 100) : 0;
   return (
-    <Link
-      href={`/${product.slug}/`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-shadow duration-300 hover:shadow-[0_12px_32px_-12px_rgba(60,30,10,0.25)]"
-    >
-      <div className="relative aspect-[4/5] overflow-hidden bg-surface-muted">
+    <div className="group flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-surface transition-all duration-200 hover:border-[#e8590c] hover:shadow-[0_14px_32px_-14px_rgba(232,89,12,0.28)]">
+      <Link href={`/${product.slug}/`} className="relative block aspect-[4/5] overflow-hidden bg-surface-muted">
         {product.image ? (
           <Image
             src={product.image}
@@ -26,28 +25,57 @@ export function ProductCard({ product, priority = false }: { product: ProductCar
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : null}
-        {onSale && (
-          <span className="absolute left-3 top-3 rounded-full bg-danger px-2.5 py-1 text-xs font-semibold text-white">
-            -{discount}%
+        <div className="absolute left-2 top-2 flex flex-col gap-1">
+          {onSale && (
+            <span className="rounded-md bg-[#dc2626] px-2 py-0.5 text-[11px] font-extrabold text-white shadow">
+              -{discount}%
+            </span>
+          )}
+          <span className="rounded-md bg-[#0f766e]/95 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+            Giao 60–90p
           </span>
-        )}
-      </div>
-      <div className="flex flex-1 flex-col gap-1.5 p-3 sm:p-4">
+        </div>
+      </Link>
+      <div className="flex flex-1 flex-col p-3">
         {/* Luôn chiếm đủ 2 dòng để mọi thẻ cao bằng nhau, giá thẳng hàng */}
-        <h3 className="line-clamp-2 min-h-[2.75em] text-sm font-medium leading-snug text-foreground sm:text-[15px]">{product.name}</h3>
+        <h3 className="line-clamp-2 min-h-[2.75em] text-sm font-bold leading-snug text-foreground sm:text-[15px]">
+          <Link href={`/${product.slug}/`} className="transition-colors hover:text-[#c94a07]">
+            {product.name}
+          </Link>
+        </h3>
         {/* Giá gốc nằm dòng riêng phía trên và luôn chừa chỗ, để thẻ có/không giảm giá cao bằng nhau */}
-        <div className="mt-auto flex flex-col">
+        <div className="mt-auto flex flex-col pt-2">
           <span className="min-h-4 text-xs leading-4 text-muted line-through" aria-hidden={!onSale || undefined}>
             {onSale ? formatVND(product.price) : ""}
           </span>
           {price > 0 ? (
-            <span className="text-base font-semibold leading-6 text-brand-strong">{formatVND(price)}</span>
+            <span className="text-base font-extrabold leading-6 text-[#dc2626]">{formatVND(price)}</span>
           ) : (
-            <span className="text-sm font-semibold leading-6 text-leaf">Liên hệ</span>
+            <span className="text-sm font-bold leading-6 text-[#0f766e]">Liên hệ báo giá</span>
           )}
+          <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-[#0f766e]">
+            <Gift className="size-3 shrink-0" aria-hidden /> Miễn phí thiệp &amp; gửi ảnh Zalo
+          </span>
+          <div className="mt-2.5 grid grid-cols-[1fr_auto] gap-1.5">
+            <Link
+              href={`/${product.slug}/`}
+              className="flex h-9 items-center justify-center rounded-lg bg-[#e8590c] px-2 text-xs font-bold text-white transition-colors hover:bg-[#c94a07]"
+            >
+              Đặt ngay
+            </Link>
+            <a
+              href={site.zalo}
+              target="_blank"
+              rel="noopener"
+              aria-label={`Hỏi Zalo mẫu ${product.name}`}
+              className="flex h-9 items-center justify-center rounded-lg bg-[#0068ff] px-2.5 text-xs font-bold text-white transition-colors hover:bg-[#0055d4]"
+            >
+              Zalo
+            </a>
+          </div>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
 
