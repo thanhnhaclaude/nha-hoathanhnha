@@ -1,8 +1,8 @@
 # Sổ luồng Vận hành & bảo mật
 
 ## Trạng thái hiện tại
-- Web chạy trên Hostinger Node.js (Node 20), tự deploy khi `main` có commit mới; CDN của Hostinger (hcdn) đứng trước.
-- `npm audit` 0 lỗ hổng (2/12/2026). `security-autofix.yml` chạy 08:00 mỗi ngày, Dependabot mỗi thứ Hai (3 PR đang mở, chưa gộp).
+- Web chạy trên Hostinger Node.js (Node 20), tự deploy khi `main` có commit mới; Cloudflare Proxy + WAF (`403`) + Zero Trust `/admin*` + Cache Rule (`HIT`, loại trừ Next.js RSC) đã bật LIVE.
+- `npm audit` 0 lỗ hổng (16/12/2026). `security-autofix.yml` chạy **2 lần/ngày (08:00 & 20:00 VN)**, Dependabot mỗi thứ Hai.
 - Hostinger CHƯA có `SMTP_USER`, `SMTP_PASS`, `SHOP_EMAIL`, `SEPAY_API_KEY` (đọc từ `/api/health/` ngày 2/12/2026): web không gửi email báo đơn, chuyển khoản không tự xác nhận.
 - Tác vụ hẹn giờ "hoathanhnha-theo-doi-web" trong app Claude chạy `npm run seo:watch` mỗi ngày 09:10 tại `D:\claude-hoa\hoathanhnha` (hỏng 27/11 – 2/12/2026 vì mất file cấu hình, đã tạo lại; lần chạy 23:39 ngày 2/12 thành công).
 - Rà soát toàn dự án 2/12/2026: `reports/ra-soat-2026-12-02.md` (chỉ ở máy, `reports/` không lên GitHub).
@@ -21,6 +21,7 @@
 - `npx tsc --noEmit` cần `.next/types`: chạy `npx next typegen` hoặc `npm run build` trước.
 
 ## Nhật ký
+- 2026-12-16 — Vá lỗ hổng `semver` (`GHSA-rfgr-cjwv-66j6`, `npm audit` 0 lỗ hổng cả prod & dev) và nâng lịch tự động vá `.github/workflows/security-autofix.yml` lên **2 lần/ngày (`08:00` & `20:00` giờ VN)** — (commit này)
 - 2026-12-12 — Siết bảo mật đợt 1 chuẩn `wherecanifindthis.com`: bật 6/6 Security Headers hạng A + `poweredByHeader: false` (`next.config.ts`); chặn 308 tên miền tạm `*.hostingersite.com` (`src/proxy.ts`); thu gọn `/api/health/` bản công khai chỉ trả `{ status }` (chi tiết chỉ hiện cho admin); thêm `src/lib/rate-limit.ts` (IP hash) + honeypot + sẵn sàng Cloudflare Turnstile cho `/admin/login`, `placeOrder`, `/tra-cuu-don-hang/`; thêm xác thực Cloudflare Zero Trust Access JWT trong `src/lib/auth.ts`; bỏ `SHIPPING_FEE`/`FREE_SHIPPING_THRESHOLD` cũ ở `.env.example`; nâng `actions/checkout@v5` + `setup-node@v5` ở 2 workflow; chặn rò `?t=` vào GA4 (`google-tags.tsx`); tạo `public/llms.txt`; sửa 6 ảnh trống `alt` & URL 20 node `Florist` trang chủ (`home-view.tsx`) — (commit này)
 - 2026-12-03 — Workflow IndexNow lần #28 lỗi `fetch failed`: lỗi mạng một lần trên máy GitHub, không phải lỗi code (27 lần trước chạy được, web và file khoá đều ổn). Workflow nay tự thử lại sau 1 phút; `scripts/indexnow.ts` in kèm nguyên nhân lỗi và từ chối tham số lạ. Gửi bù bằng tay: Git Bash đổi `/slug/` thành đường dẫn Windows nên script gửi cả 1.260 URL trong sitemap thay vì 1 (IndexNow nhận, HTTP 200) — (commit này)
 - 2026-12-02 — Vá lỗ hổng Hostinger báo: minimatch 11.0.4 → 11.0.10 (CVE-2026-140006, 140007, 140008; qua `overrides`, chỉ đồ nghề dev), nodemailer 10.2.1 → 10.6.3 (GHSA-w5r8-mmxv-957g; web không dùng `attachDataUrls`); npm audit 0 lỗ hổng — (commit này)

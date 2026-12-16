@@ -1,12 +1,12 @@
-# Tự vá lỗ hổng npm (vd. Hostinger báo "Các phần phụ thuộc chưa được vá lỗi" như nodemailer 25/10/2026).
-# Mỗi sáng: quét npm audit cả gói dev (Hostinger quét cả gói dev); có lỗ hổng thì npm audit fix (không nhảy phiên bản lớn),
+# Tự vá lỗ hổng npm (vd. Hostinger báo "Các phần phụ thuộc chưa được vá lỗi" như nodemailer, semver).
+# Chạy 2 lần/ngày (08:00 & 20:00 giờ VN): quét npm audit cả gói dev (Hostinger quét cả gói dev); có lỗ hổng thì npm audit fix (không nhảy phiên bản lớn),
 # kiểm tra npm ci + build + tsc; đạt thì commit thẳng vào main. Không tự vá được hoặc build lỗi -> mở Issue báo chủ shop.
 # Sau khi có commit mới, Hostinger cần tái triển khai (hoặc bật tự động triển khai khi có push).
 name: Tự vá lỗ hổng npm
 
 on:
   schedule:
-    - cron: "0 1 * * *" # 08:00 giờ Việt Nam
+    - cron: "0 1,13 * * *" # 08:00 & 20:00 giờ Việt Nam
   workflow_dispatch: # chạy tay: tab Actions -> Tự vá lỗ hổng npm -> Run workflow
 
 permissions:
