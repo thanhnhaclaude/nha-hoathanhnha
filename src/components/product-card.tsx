@@ -36,9 +36,9 @@ export function ProductCard({ product, priority = false }: { product: ProductCar
           </span>
         </div>
       </Link>
-      <div className="flex flex-1 flex-col p-3">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-3">
         {/* Luôn chiếm đủ 2 dòng để mọi thẻ cao bằng nhau, giá thẳng hàng */}
-        <h3 className="line-clamp-2 min-h-[2.75em] text-sm font-bold leading-snug text-foreground sm:text-[15px]">
+        <h3 className="line-clamp-2 min-h-[2.75em] text-[13px] font-bold leading-snug text-foreground sm:text-[15px]">
           <Link href={`/${product.slug}/`} className="transition-colors hover:text-[#c94a07]">
             {product.name}
           </Link>
@@ -49,17 +49,17 @@ export function ProductCard({ product, priority = false }: { product: ProductCar
             {onSale ? formatVND(product.price) : ""}
           </span>
           {price > 0 ? (
-            <span className="text-base font-extrabold leading-6 text-[#dc2626]">{formatVND(price)}</span>
+            <span className="text-[15px] font-extrabold leading-6 text-[#dc2626] sm:text-base">{formatVND(price)}</span>
           ) : (
             <span className="text-sm font-bold leading-6 text-[#0f766e]">Liên hệ báo giá</span>
           )}
-          <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-[#0f766e]">
-            <Gift className="size-3 shrink-0" aria-hidden /> Miễn phí thiệp &amp; gửi ảnh Zalo
+          <span className="mt-1 inline-flex items-center gap-1 truncate text-[11px] font-medium text-[#0f766e]">
+            <Gift className="size-3 shrink-0" aria-hidden /> Miễn phí thiệp &amp; ảnh Zalo
           </span>
           <div className="mt-2.5 grid grid-cols-[1fr_auto] gap-1.5">
             <Link
               href={`/${product.slug}/`}
-              className="flex h-9 items-center justify-center rounded-lg bg-[#e8590c] px-2 text-xs font-bold text-white transition-colors hover:bg-[#c94a07]"
+              className="flex h-9 items-center justify-center whitespace-nowrap rounded-lg bg-[#e8590c] px-2 text-[11px] font-bold text-white transition-colors hover:bg-[#c94a07] sm:text-xs"
             >
               Đặt ngay
             </Link>
@@ -68,7 +68,7 @@ export function ProductCard({ product, priority = false }: { product: ProductCar
               target="_blank"
               rel="noopener"
               aria-label={`Hỏi Zalo mẫu ${product.name}`}
-              className="flex h-9 items-center justify-center rounded-lg bg-[#0068ff] px-2.5 text-xs font-bold text-white transition-colors hover:bg-[#0055d4]"
+              className="flex h-9 items-center justify-center whitespace-nowrap rounded-lg bg-[#0068ff] px-2 text-[11px] font-bold text-white transition-colors hover:bg-[#0055d4] sm:px-2.5 sm:text-xs"
             >
               Zalo
             </a>

@@ -28,16 +28,16 @@ import { site, storeAreas } from "@/lib/site";
 // Khách tìm hoa theo dịp tặng, không theo kiểu cắm: đưa thẳng tới đúng danh mục
 const occasions = [
   { href: "/hoa-khai-truong/", title: "Hoa Khai Trương", text: "Kệ, giỏ từ 450K", icon: "/brand/cat-khai-truong.webp" },
-  { href: "/hoa-sinh-nhat/", title: "Hoa Sinh Nhật", text: "Bó, giỏ theo người nhận", icon: "/brand/cat-sinh-nhat.webp" },
-  { href: "/hoa-chia-buon/", title: "Hoa Chia Buồn", text: "Kệ, vòng hoa giao gấp", icon: "/brand/cat-chia-buon.webp" },
+  { href: "/hoa-sinh-nhat/", title: "Hoa Sinh Nhật", text: "Bó, giỏ tặng đẹp", icon: "/brand/cat-sinh-nhat.webp" },
+  { href: "/hoa-chia-buon/", title: "Hoa Chia Buồn", text: "Vòng hoa giao gấp", icon: "/brand/cat-chia-buon.webp" },
   { href: "/lan-ho-diep/", title: "Lan Hồ Điệp", text: "Quà biếu sang trọng", icon: "/brand/cat-lan-ho-diep.webp" },
   { href: "/hoa-tinh-yeu/", title: "Hoa Tình Yêu", text: "Hồng đỏ, tulip, baby", icon: "/brand/cat-tinh-yeu.webp" },
-  { href: "/hoa-gio/", title: "Giỏ Hoa Để Bàn", text: "Gọn đẹp, không cần bình", icon: "/brand/cat-hoa-gio.webp" },
+  { href: "/hoa-gio/", title: "Giỏ Hoa Bàn", text: "Gọn đẹp, tiện trưng", icon: "/brand/cat-hoa-gio.webp" },
 ];
 
 const quickBudgetLinks = [
-  { href: "/gio-hoa-khai-truong-200k/", label: "Giỏ hoa giá rẻ" },
-  { href: "/gio-hoa-khai-truong-300k/", label: "Giỏ dưới 1 triệu" },
+  { href: "/gio-hoa-khai-truong-200k/", label: "Giỏ giá rẻ" },
+  { href: "/gio-hoa-khai-truong-300k/", label: "Dưới 1 triệu" },
   { href: "/lang-hoa-khai-truong-500k/", label: "Lẵng khai trương" },
   { href: "/hoa-tang-me/", label: "Tặng mẹ" },
   { href: "/hoa-tang-sep/", label: "Tặng sếp" },
@@ -45,10 +45,10 @@ const quickBudgetLinks = [
 ];
 
 const trustCards = [
-  { icon: Camera, title: "Gửi ảnh thật qua Zalo", desc: "Chụp ảnh hoa & băng rôn duyệt trước khi giao" },
-  { icon: Zap, title: "Giao hỏa tốc 60–90 phút", desc: "Miễn phí nội thành · đặt trước 19:00 giao hôm nay" },
-  { icon: ShieldCheck, title: "Đổi trả 100% trong 24h", desc: "Giống mẫu ~95%, hoàn tiền nếu hoa héo/sai mẫu" },
-  { icon: Receipt, title: "Xuất hóa đơn đỏ VAT", desc: "Thanh toán VietQR/COD · giá chưa gồm VAT 8–10%" },
+  { icon: Camera, title: "Gửi ảnh thật qua Zalo", desc: "Duyệt ảnh hoa & băng rôn trước giao" },
+  { icon: Zap, title: "Giao nhanh 60–90 phút", desc: "Miễn phí nội thành · đặt trước 19:00" },
+  { icon: ShieldCheck, title: "Đổi trả 100% trong 24h", desc: "Giống mẫu ~95%, hoàn tiền nếu héo" },
+  { icon: Receipt, title: "Xuất hóa đơn đỏ VAT", desc: "VietQR/COD · giá chưa gồm VAT 8–10%" },
 ];
 
 const reasons = [
@@ -174,15 +174,15 @@ function HeroConversion() {
             <h2 className="mt-1 font-display text-xl font-bold text-foreground">Bạn tặng hoa cho dịp nào?</h2>
             <ul className="mt-3 grid grid-cols-2 gap-2">
               {occasions.map((o) => (
-                <li key={o.href}>
+                <li key={o.href} className="h-full">
                   <Link
                     href={o.href}
-                    className="flex items-center gap-2.5 rounded-xl border border-[#e5e7eb] bg-[#f9fafb] p-2 text-xs font-bold text-foreground transition hover:border-[#e8590c] hover:bg-[#fff4ec] hover:text-[#c94a07]"
+                    className="flex h-full items-center gap-2 rounded-xl border border-[#e5e7eb] bg-[#f9fafb] p-2 text-xs font-bold text-foreground transition hover:border-[#e8590c] hover:bg-[#fff4ec] hover:text-[#c94a07]"
                   >
                     <Image src={o.icon} alt={`${o.title} – ${o.text}`} width={40} height={40} className="size-9 shrink-0 rounded-lg object-cover" />
-                    <span className="leading-tight">
-                      <span className="block">{o.title.replace("Hoa ", "")}</span>
-                      <span className="block text-[11px] font-normal text-muted">{o.text}</span>
+                    <span className="min-w-0 leading-tight">
+                      <span className="block truncate">{o.title.replace("Hoa ", "")}</span>
+                      <span className="mt-0.5 block truncate text-[11px] font-normal text-muted">{o.text}</span>
                     </span>
                   </Link>
                 </li>
@@ -191,12 +191,12 @@ function HeroConversion() {
           </div>
           <div className="mt-4 border-t border-[#f0f1f3] pt-3.5">
             <p className="text-xs font-bold text-muted">Xem nhanh theo nhu cầu:</p>
-            <ul className="mt-2 flex flex-wrap gap-1.5">
+            <ul className="mt-2 grid grid-cols-3 gap-1.5">
               {quickBudgetLinks.map((q) => (
                 <li key={q.href}>
                   <Link
                     href={q.href}
-                    className="inline-flex items-center rounded-lg bg-[#f3f4f6] px-2.5 py-1.5 text-xs font-semibold text-[#374151] transition hover:bg-[#fee2d5] hover:text-[#c94a07]"
+                    className="flex h-8 items-center justify-center truncate rounded-lg bg-[#f3f4f6] px-2 text-center text-[11px] font-semibold text-[#374151] transition hover:bg-[#fee2d5] hover:text-[#c94a07] sm:text-xs"
                   >
                     {q.label}
                   </Link>
@@ -244,7 +244,7 @@ export async function HomeView() {
       <section aria-label="Cam kết dịch vụ Hoa Thanh Nhã" className="container-x mt-5">
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {trustCards.map(({ icon: Icon, title, desc }) => (
-            <li key={title} className="flex items-start gap-3 rounded-xl border border-[#e5e7eb] bg-surface p-3.5 shadow-2xs">
+            <li key={title} className="flex h-full items-start gap-2.5 rounded-xl border border-[#e5e7eb] bg-surface p-3.5 shadow-2xs sm:gap-3">
               <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#fff4ec] text-[#e8590c]">
                 <Icon className="size-5" aria-hidden />
               </span>

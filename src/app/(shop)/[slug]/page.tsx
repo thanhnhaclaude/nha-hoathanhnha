@@ -703,10 +703,6 @@ async function ProductView({ data }: { data: NonNullable<Awaited<ReturnType<type
             </div>
           </div>
 
-          {product.shortDescription && (
-            <div className="prose-shop text-[15px] text-muted" dangerouslySetInnerHTML={{ __html: cleanHtml(product.shortDescription, { imgAlt: product.name }) }} />
-          )}
-
           {buyCat && (
             <p className="text-sm text-muted">
               Xem đủ mẫu và bảng giá:{" "}
@@ -752,6 +748,10 @@ async function ProductView({ data }: { data: NonNullable<Awaited<ReturnType<type
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#e8590c]" aria-hidden /> Đổi trả 24h · Xuất hóa đơn VAT 8–10%
             </li>
           </ul>
+
+          {product.shortDescription && (
+            <div className="prose-shop rounded-xl border border-[#e5e7eb] bg-surface p-4 text-[14.5px] text-muted" dangerouslySetInnerHTML={{ __html: cleanHtml(product.shortDescription, { imgAlt: product.name }) }} />
+          )}
         </div>
       </div>
 

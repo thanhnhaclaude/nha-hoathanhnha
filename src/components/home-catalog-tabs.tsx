@@ -48,7 +48,7 @@ export function HomeCatalogTabs({ sections }: { sections: HomeTabSection[] }) {
 
   return (
     <section id="chon-nhanh" aria-labelledby="chon-nhanh-h" className="container-x mt-8 scroll-mt-36">
-      <div className="rounded-2xl border border-[#e5e7eb] bg-surface p-4 shadow-xs sm:p-6">
+      <div className="rounded-2xl border border-[#e5e7eb] bg-surface p-3 shadow-xs sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] pb-4">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-wider text-[#e8590c]">Chọn mẫu nhanh</p>
@@ -103,7 +103,7 @@ export function HomeCatalogTabs({ sections }: { sections: HomeTabSection[] }) {
             .
           </p>
         ) : (
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-4">
             {current.items.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

@@ -40,8 +40,8 @@ export function Header() {
             id="q"
             name="q"
             type="search"
-            placeholder="Tìm nhanh: kệ hoa khai trương, bó hoa sinh nhật, lan hồ điệp…"
-            className="h-11 w-full rounded-xl border-2 border-[#e8590c] bg-surface pl-4 pr-24 text-sm text-foreground placeholder:text-muted/80 focus:outline-none focus:ring-2 focus:ring-[#e8590c]/20"
+            placeholder="Tìm mẫu hoa, dịp tặng, mã SP…"
+            className="h-11 w-full rounded-xl border-2 border-[#e8590c] bg-surface pl-4 pr-20 text-sm text-foreground placeholder:text-muted/80 focus:outline-none focus:ring-2 focus:ring-[#e8590c]/20"
           />
           <button
             type="submit"
